@@ -1,0 +1,47 @@
+---
+import MediaFacade from '@/features/media-consent/ui/MediaFacade.astro';
+import { posterFor, youTubeShortUrl, youTubeWatchUrl, type Video } from '../model/queries.ts';
+import { videoCategoryLabels } from '../model/schema.ts';
+import { formatDate } from '@/shared/lib/format/format.ts';
+
+interface Props {
+  video: Video;
+  tone?: 'light' | 'night';
+  priority?: boolean;
+  sizes?: string;
+  sharedNoticeId?: string;
+}
+const { video, tone = 'light', priority = false, sizes, sharedNoticeId } = Astro.props;
+const { data } = video;
+const short = data.format === 'short';
+---
+
+<article
+  id={`video-${data.id}`}
+  class="group/facade grid content-start gap-1"
+  data-filter-item
+  data-category={data.category}
+>
+  <MediaFacade
+    provider="youtube"
+    mediaId={data.id}
+    title={data.title}
+    directUrl={short ? youTubeShortUrl(data.id) : youTubeWatchUrl(data.id)}
+    poster={posterFor(video)}
+    aspect={short ? 'portrait' : 'landscape'}
+    tone={tone}
+    priority={priority}
+    sizes={sizes}
+    sharedNoticeId={sharedNoticeId}
+  />
+  <p
+    class:list={[
+      'meta flex flex-wrap gap-1.5 text-xs',
+      tone === 'night' ? 'text-night-muted' : 'text-muted',
+    ]}
+  >
+    <span>{videoCategoryLabels[data.category]}</span>
+    <span aria-hidden="true">·</span>
+    <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>
+  </p>
+</article>

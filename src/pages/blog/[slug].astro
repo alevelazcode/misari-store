@@ -1,0 +1,208 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/shared/ui/Breadcrumbs.astro';
+import AuroraBackdrop from '@/shared/ui/AuroraBackdrop.astro';
+import ArticleCard from '@/entities/article/ui/ArticleCard.astro';
+import {
+  getPublishedPosts,
+  getTagSummaries,
+  getTermLabels,
+  type Post,
+} from '@/entities/article/model/queries.ts';
+import { relatedItems } from '@/entities/article/model/related.ts';
+import { formatDate, readingMinutes } from '@/shared/lib/format/format.ts';
+import { blogPostingJsonLd } from '@/shared/lib/seo/jsonld.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1], all: posts },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  newer?: Post | undefined;
+  older?: Post | undefined;
+  all: Post[];
+}
+const { post, newer, older, all } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const labels = await getTermLabels();
+const linkableTags = new Set((await getTagSummaries(all)).map((t) => t.id));
+const path = `/blog/${post.id}/`;
+const minutes = readingMinutes(post.body ?? '');
+const related = relatedItems(
+  { id: post.id, categories: data.categories, tags: data.tags, publishedAt: data.publishedAt },
+  all.map((p) => ({
+    id: p.id,
+    categories: p.data.categories,
+    tags: p.data.tags,
+    publishedAt: p.data.publishedAt,
+    post: p,
+  })),
+).map((r) => r.post);
+const categoryNames = data.categories.map((c) => labels.categories.get(c) ?? c);
+const tagNames = data.tags.map((t) => labels.tags.get(t) ?? t);
+const cover = data.cover && data.imageRights !== 'unverified' ? data.cover : undefined;
+const ogImage = cover
+  ? (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src
+  : undefined;
+const showUpdated =
+  data.updatedAt && data.updatedAt.getTime() - data.publishedAt.getTime() > 86_400_000;
+---
+
+<BaseLayout
+  title={data.seo?.title ?? data.title}
+  description={data.seo?.description ?? data.description}
+  type="article"
+  ogImage={ogImage}
+  ogImageAlt={cover ? data.coverAlt : undefined}
+  noindex={data.seo?.noindex}
+  article={{
+    publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt,
+    section: categoryNames,
+    tags: tagNames,
+  }}
+  jsonLd={[
+    blogPostingJsonLd({
+      site: Astro.site,
+      path,
+      title: data.title,
+      description: data.description,
+      publishedAt: data.publishedAt,
+      updatedAt: data.updatedAt,
+      section: categoryNames,
+      keywords: tagNames,
+      image: ogImage,
+    }),
+  ]}
+>
+  <article class="relative isolate">
+    <header class="relative isolate overflow-hidden pt-4 pb-10">
+      <AuroraBackdrop intensity="soft" />
+      <div class="container-narrow">
+        <Breadcrumbs
+          items={[
+            { label: 'Blog', href: '/blog/' },
+            { label: data.title, href: path },
+          ]}
+        />
+        {data.categories[0] && (
+          <p class="mt-8">
+            <a href={`/blog/categoria/${data.categories[0]}/`} class="chip enter">
+              ✦ {categoryNames[0]}
+            </a>
+          </p>
+        )}
+        <h1 class="enter enter-2 mt-5 text-4xl [overflow-wrap:anywhere] hyphens-auto sm:text-6xl">
+          {data.title}
+        </h1>
+        <p class="enter enter-3 mt-5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold text-muted">
+          <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{minutes} min de lectura</span>
+          {showUpdated && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Actualizado el{' '}
+                <time datetime={data.updatedAt!.toISOString()}>{formatDate(data.updatedAt!)}</time>
+              </span>
+            </>
+          )}
+        </p>
+      </div>
+    </header>
+
+    {cover && (
+      <figure class="container-narrow mb-10">
+        <Image
+          src={cover}
+          alt={data.coverAlt ?? ''}
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 48rem) 46rem, 92vw"
+          priority
+          class="w-full rounded-4xl"
+        />
+        {data.coverCredit && (
+          <figcaption class="mt-2 text-sm text-muted">{data.coverCredit}</figcaption>
+        )}
+      </figure>
+    )}
+
+    <div class="container-narrow">
+      <div class="card px-6 py-10 sm:px-12 sm:py-14">
+        <div class="prose-soft post-body mx-auto text-[1.125rem]">
+          <Content />
+        </div>
+        <p class="mt-12 text-right font-display text-3xl text-orchid italic">— Misari</p>
+      </div>
+
+      {data.tags.length > 0 && (
+        <ul class="mt-8 flex flex-wrap gap-2" role="list" aria-label="Etiquetas">
+          {data.tags.map((t, i) =>
+            linkableTags.has(t) ? (
+              <li>
+                <a class="chip" href={`/blog/etiqueta/${t}/`}>
+                  #{tagNames[i]}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <span class="chip hover:border-line hover:bg-surface">#{tagNames[i]}</span>
+              </li>
+            ),
+          )}
+        </ul>
+      )}
+
+      <nav class="adjacent mt-10 grid gap-4 sm:grid-cols-2" aria-label="Más publicaciones">
+        {older && (
+          <a
+            href={`/blog/${older.id}/`}
+            rel="prev"
+            class="card group grid gap-1 p-5 text-ink no-underline transition hover:-translate-y-0.5 hover:text-ink hover:shadow-lift"
+          >
+            <span class="text-xs font-extrabold text-sakura">← Anterior</span>
+            <span class="font-display text-xl group-hover:text-orchid">{older.data.title}</span>
+          </a>
+        )}
+        {newer && (
+          <a
+            href={`/blog/${newer.id}/`}
+            rel="next"
+            class="card group grid gap-1 p-5 text-right text-ink no-underline transition hover:-translate-y-0.5 hover:text-ink hover:shadow-lift sm:col-start-2"
+          >
+            <span class="text-xs font-extrabold text-sakura">Siguiente →</span>
+            <span class="font-display text-xl group-hover:text-orchid">{newer.data.title}</span>
+          </a>
+        )}
+      </nav>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="container-page section-y" aria-labelledby="related-title">
+      <h2 id="related-title" class="mb-8 text-3xl sm:text-4xl">
+        También podrías leer
+      </h2>
+      <ul class="grid gap-5 md:grid-cols-3" role="list">
+        {related.map((p) => (
+          <li class="grid">
+            <ArticleCard
+              post={p}
+              categoryLabel={labels.categories.get(p.data.categories[0] ?? '')}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

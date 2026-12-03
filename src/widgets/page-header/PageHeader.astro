@@ -1,0 +1,27 @@
+---
+import Breadcrumbs from '@/shared/ui/Breadcrumbs.astro';
+import AuroraBackdrop from '@/shared/ui/AuroraBackdrop.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  crumbs?: { label: string; href: string }[];
+}
+const { eyebrow, title, lede, crumbs } = Astro.props;
+---
+
+<header class="relative isolate overflow-hidden pt-4 pb-10 sm:pb-14">
+  <AuroraBackdrop intensity="soft" />
+  <div class="container-page">
+    {crumbs && <Breadcrumbs items={crumbs} />}
+    <div class="mt-6 max-w-3xl sm:mt-10">
+      {eyebrow && <p class="eyebrow enter">✦ {eyebrow}</p>}
+      <h1 class="enter enter-2 mt-3 text-5xl sm:text-6xl">{title}</h1>
+      {lede && <p class="lede enter enter-3 mt-5">{lede}</p>}
+      <div class="enter enter-4">
+        <slot />
+      </div>
+    </div>
+  </div>
+</header>

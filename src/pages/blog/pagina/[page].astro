@@ -1,0 +1,42 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import BlogFeed from '@/widgets/blog-feed/BlogFeed.astro';
+import { loadBlogIndex } from '@/widgets/blog-feed/blog-pages.ts';
+
+export const getStaticPaths = (async () => {
+  const { pages } = await loadBlogIndex();
+  // Page 1 lives at /blog/ — only generate 2..N here.
+  return pages
+    .slice(1)
+    .map((p) => ({ params: { page: String(p.page) }, props: { pageNumber: p.page } }));
+}) satisfies GetStaticPaths;
+
+const { pageNumber } = Astro.props;
+const { pages, categories, tags, labels } = await loadBlogIndex();
+const current = pages[pageNumber - 1]!;
+---
+
+<BaseLayout
+  title={`Blog — página ${pageNumber}`}
+  description={`Archivo del blog de Misari Gami, página ${pageNumber} de ${current.totalPages}.`}
+>
+  <PageHeader
+    eyebrow="Blog"
+    title={`Letras · página ${pageNumber}`}
+    crumbs={[
+      { label: 'Blog', href: '/blog/' },
+      { label: `Página ${pageNumber}`, href: `/blog/pagina/${pageNumber}/` },
+    ]}
+  />
+  <section class="container-page pb-20" aria-label="Publicaciones">
+    <BlogFeed
+      posts={current.items}
+      categoryLabels={labels.categories}
+      categories={categories}
+      tags={tags}
+      pagination={{ page: pageNumber, totalPages: current.totalPages, base: '/blog/' }}
+    />
+  </section>
+</BaseLayout>

@@ -1,0 +1,13 @@
+{
+  "name": "Misari Gami",
+  "short_name": "Misari",
+  "lang": "es-AR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff9fc",
+  "theme_color": "#fff9fc",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

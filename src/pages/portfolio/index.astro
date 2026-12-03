@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import EmptyState from '@/shared/ui/EmptyState.astro';
+import ProjectCard from '@/entities/cosplay-project/ui/ProjectCard.astro';
+import CollectionFilter from '@/features/collection-filter/ui/CollectionFilter.astro';
+import { facetOptions } from '@/features/collection-filter/model/filter.ts';
+import { getVisibleProjects } from '@/entities/cosplay-project/model/queries.ts';
+import { projectTypeLabels } from '@/entities/cosplay-project/model/schema.ts';
+import { getVerifiedSocialLinks } from '@/entities/social/model/queries.ts';
+import { formatYear } from '@/shared/lib/format/format.ts';
+
+const projects = await getVisibleProjects();
+const instagram = (await getVerifiedSocialLinks()).find((l) => l.data.platform === 'instagram');
+const facets = [
+  {
+    key: 'type',
+    label: 'Tipo',
+    options: facetOptions(projects.map((p) => p.data.type)).map((v) => ({
+      value: v,
+      label: projectTypeLabels[v as keyof typeof projectTypeLabels],
+    })),
+  },
+  {
+    key: 'franchise',
+    label: 'Franquicia',
+    options: facetOptions(projects.map((p) => p.data.franchise)).map((v) => ({
+      value: v,
+      label: v,
+    })),
+  },
+  {
+    key: 'year',
+    label: 'Año',
+    options: facetOptions(
+      projects.map((p) => formatYear(p.data.date)),
+      'desc',
+    ).map((v) => ({ value: v, label: v })),
+  },
+];
+---
+
+<BaseLayout
+  title="Portfolio de cosplay"
+  description="Portfolio de cosplay y sesiones de fotos de Misari Gami, con créditos de fotografía, maquillaje y confección."
+>
+  <PageHeader
+    eyebrow="Portfolio"
+    title="Personajes y sesiones"
+    lede="Cosplay, sesiones de fotos y maquillaje, con el crédito de cada persona que hizo posible la imagen."
+    crumbs={[{ label: 'Portfolio', href: '/portfolio/' }]}
+  />
+  <section class="container-page pb-20" aria-label="Proyectos">
+    {projects.length > 0 ? (
+      <>
+        <CollectionFilter
+          targetId="project-list"
+          facets={facets}
+          noun={{ one: 'proyecto', many: 'proyectos' }}
+        />
+        <ul
+          id="project-list"
+          class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+          role="list"
+        >
+          {projects.map((project, i) => (
+            <li>
+              <ProjectCard project={project} headingLevel="h2" priority={i === 0} />
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <EmptyState
+        title="La galería está en preparación"
+        message="Pronto vas a encontrar acá las sesiones de cosplay con sus créditos completos. Mientras tanto, mira los personajes en video."
+      >
+        <a class="btn btn-primary" href="/videos/?category=cosplay">
+          Cosplay en video
+        </a>
+        {instagram && (
+          <a
+            class="btn btn-secondary"
+            href={instagram.data.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        )}
+      </EmptyState>
+    )}
+  </section>
+</BaseLayout>

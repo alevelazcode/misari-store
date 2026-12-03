@@ -1,0 +1,194 @@
+[
+  {
+    "id": "astrologia",
+    "label": "Astrología",
+    "parent": "creencias",
+    "legacyUrl": "/category/educativo/creencias/astrologia/"
+  },
+  {
+    "id": "biografias",
+    "label": "Biografías",
+    "parent": "educativo",
+    "legacyUrl": "/category/educativo/biografias/"
+  },
+  {
+    "id": "bitacora-de-ari",
+    "label": "Bitácora de un yo",
+    "parent": "pensamientos",
+    "legacyUrl": "/category/pensamientos/bitacora-de-ari/"
+  },
+  {
+    "id": "conciencia-verde",
+    "label": "Conciencia verde",
+    "parent": null,
+    "legacyUrl": "/category/conciencia-verde/"
+  },
+  {
+    "id": "creencias",
+    "label": "Creencias",
+    "parent": "educativo",
+    "legacyUrl": "/category/educativo/creencias/"
+  },
+  {
+    "id": "cultura-general",
+    "label": "Cultura general",
+    "parent": "educativo",
+    "legacyUrl": "/category/educativo/cultura-general/"
+  },
+  {
+    "id": "definiciones",
+    "label": "Definiciones",
+    "parent": "educativo",
+    "legacyUrl": "/category/educativo/definiciones/"
+  },
+  {
+    "id": "dovah-zul",
+    "label": "Dovah-zul",
+    "parent": "idiomas",
+    "legacyUrl": "/category/educativo/idiomas/dovah-zul/"
+  },
+  {
+    "id": "ensayos",
+    "label": "Ensayos",
+    "parent": "educativo",
+    "legacyUrl": "/category/educativo/ensayos/"
+  },
+  {
+    "id": "entretenimiento",
+    "label": "Entretenimiento",
+    "parent": null,
+    "legacyUrl": "/category/entretenimiento/"
+  },
+  {
+    "id": "farandula",
+    "label": "Farándula",
+    "parent": "entretenimiento",
+    "legacyUrl": "/category/entretenimiento/farandula/"
+  },
+  {
+    "id": "filosofeando-ando",
+    "label": "Filosofeando ando",
+    "parent": "pensamientos",
+    "legacyUrl": "/category/pensamientos/filosofeando-ando/"
+  },
+  {
+    "id": "foodipedia",
+    "label": "Foodipedia",
+    "parent": "foodilicious",
+    "legacyUrl": "/category/foodilicious/foodipedia/"
+  },
+  {
+    "id": "gamerland",
+    "label": "Gamerland",
+    "parent": "nerdybox",
+    "legacyUrl": "/category/nerdybox/gamerland/"
+  },
+  {
+    "id": "hogar",
+    "label": "Hogar",
+    "parent": "lifestyle",
+    "legacyUrl": "/category/lifestyle/hogar/"
+  },
+  {
+    "id": "ingenieria",
+    "label": "Ingeniería",
+    "parent": "educativo",
+    "legacyUrl": "/category/educativo/ingenieria/"
+  },
+  {
+    "id": "literatura",
+    "label": "Literatura",
+    "parent": "humanidades",
+    "legacyUrl": "/category/educativo/humanidades/literatura/"
+  },
+  {
+    "id": "mediatico",
+    "label": "Noticias",
+    "parent": "entretenimiento",
+    "legacyUrl": "/category/entretenimiento/mediatico/"
+  },
+  {
+    "id": "mi-credo",
+    "label": "Mi credo",
+    "parent": "creencias",
+    "legacyUrl": "/category/educativo/creencias/mi-credo/"
+  },
+  {
+    "id": "mitologia",
+    "label": "Mitología",
+    "parent": "creencias",
+    "legacyUrl": "/category/educativo/creencias/mitologia/"
+  },
+  {
+    "id": "moda-y-estilo",
+    "label": "Moda y estilo",
+    "parent": "lifestyle",
+    "legacyUrl": "/category/lifestyle/moda-y-estilo/"
+  },
+  {
+    "id": "neopaganismo",
+    "label": "Neopaganismo",
+    "parent": "mi-credo",
+    "legacyUrl": "/category/educativo/creencias/mi-credo/neopaganismo/"
+  },
+  {
+    "id": "pensamientos",
+    "label": "Pensamientos",
+    "parent": null,
+    "legacyUrl": "/category/pensamientos/"
+  },
+  {
+    "id": "pensares-desclasificados",
+    "label": "Pensares desclasificados",
+    "parent": "pensamientos",
+    "legacyUrl": "/category/pensamientos/pensares-desclasificados/"
+  },
+  {
+    "id": "poemas-y-versos",
+    "label": "Poemas y versos",
+    "parent": "pensamientos",
+    "legacyUrl": "/category/pensamientos/poemas-y-versos/"
+  },
+  {
+    "id": "relatos-cortos",
+    "label": "Relatos cortos",
+    "parent": "relatos",
+    "legacyUrl": "/category/pensamientos/relatos/relatos-cortos/"
+  },
+  {
+    "id": "relatos-largos",
+    "label": "Relatos largos",
+    "parent": "relatos",
+    "legacyUrl": "/category/pensamientos/relatos/relatos-largos/"
+  },
+  {
+    "id": "review-de-peliculas",
+    "label": "Review de películas",
+    "parent": "review",
+    "legacyUrl": "/category/review/review-de-peliculas/"
+  },
+  {
+    "id": "review-de-series",
+    "label": "Review de series",
+    "parent": "review",
+    "legacyUrl": "/category/review/review-de-series/"
+  },
+  {
+    "id": "salud",
+    "label": "Salud",
+    "parent": null,
+    "legacyUrl": "/category/salud/"
+  },
+  {
+    "id": "tips-de-belleza",
+    "label": "Tips de belleza",
+    "parent": "lifestyle",
+    "legacyUrl": "/category/lifestyle/tips-de-belleza/"
+  },
+  {
+    "id": "travels",
+    "label": "Travels",
+    "parent": "lifestyle",
+    "legacyUrl": "/category/lifestyle/travels/"
+  }
+]

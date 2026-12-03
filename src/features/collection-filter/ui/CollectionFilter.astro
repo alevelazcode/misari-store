@@ -1,0 +1,116 @@
+---
+/**
+ * Chip filter for a server-rendered list. Each facet is a native radio group
+ * (keyboard: arrows within a group). Without JavaScript the filter stays hidden
+ * and every item is listed. With JS items are filtered in place (source order
+ * preserved), the count is announced politely and state syncs to the URL.
+ */
+export type Facet = { key: string; label: string; options: { value: string; label: string }[] };
+interface Props {
+  targetId: string;
+  facets: Facet[];
+  noun: { one: string; many: string };
+  label?: string;
+}
+const { targetId, facets, noun, label = 'Filtrar' } = Astro.props;
+const usable = facets.filter((f) => f.options.length > 1);
+---
+
+{usable.length > 0 && (
+  <form
+    class="mb-8 grid gap-4"
+    hidden
+    data-collection-filter
+    data-target={targetId}
+    data-one={noun.one}
+    data-many={noun.many}
+    aria-label={label}
+  >
+    {usable.map((facet) => (
+      <fieldset class="-mx-[var(--gutter)] flex min-w-0 snap-x items-center gap-2 overflow-x-auto px-[var(--gutter)] pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <legend class="sr-only">{facet.label}</legend>
+        <span
+          aria-hidden="true"
+          class="mr-1 shrink-0 text-xs font-extrabold tracking-[0.14em] text-muted uppercase"
+        >
+          {facet.label}
+        </span>
+        {[{ value: '', label: 'Todos' }, ...facet.options].map((o) => (
+          <label class="chip relative shrink-0 snap-start cursor-pointer has-checked:border-orchid has-checked:bg-orchid has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-orchid">
+            <input
+              type="radio"
+              class="sr-only"
+              name={facet.key}
+              value={o.value}
+              checked={o.value === ''}
+            />
+            {o.label}
+          </label>
+        ))}
+      </fieldset>
+    ))}
+    <div class="flex flex-wrap items-center gap-3">
+      <p class="text-sm font-semibold text-muted" role="status" aria-live="polite" data-status />
+      <button type="reset" class="text-link text-sm" hidden data-reset>
+        Limpiar filtros
+      </button>
+    </div>
+  </form>
+)}
+
+<script>
+  import { countLabel, matchesSelection } from '../model/filter.ts';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-collection-filter]')) {
+    const list = document.getElementById(form.dataset.target ?? '');
+    if (!list) continue;
+    const items = [...list.querySelectorAll<HTMLElement>('[data-filter-item]')];
+    const groups = [
+      ...new Set(
+        [...form.querySelectorAll<HTMLInputElement>('input[type=radio]')].map((i) => i.name),
+      ),
+    ];
+    const status = form.querySelector<HTMLElement>('[data-status]');
+    const reset = form.querySelector<HTMLButtonElement>('[data-reset]');
+    const one = form.dataset.one ?? '';
+    const many = form.dataset.many ?? '';
+    const value = (name: string) =>
+      form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
+
+    const params = new URLSearchParams(location.search);
+    for (const name of groups) {
+      const wanted = params.get(name);
+      const input = wanted
+        ? form.querySelector<HTMLInputElement>(
+            `input[name="${name}"][value="${CSS.escape(wanted)}"]`,
+          )
+        : null;
+      if (input) input.checked = true;
+    }
+
+    const apply = (announce: boolean) => {
+      const selection = Object.fromEntries(groups.map((g) => [g, value(g)]));
+      let visible = 0;
+      for (const item of items) {
+        const show = matchesSelection({ ...item.dataset }, selection);
+        (item.closest('li') ?? item).hidden = !show;
+        if (show) visible += 1;
+      }
+      if (status && announce) status.textContent = countLabel(visible, one, many);
+      if (reset) reset.hidden = Object.values(selection).every((v) => !v);
+      const url = new URL(location.href);
+      for (const g of groups) {
+        if (selection[g]) url.searchParams.set(g, selection[g]);
+        else url.searchParams.delete(g);
+      }
+      history.replaceState(null, '', url);
+    };
+
+    form.hidden = false;
+    form.addEventListener('change', () => apply(true));
+    form.addEventListener('submit', (e) => e.preventDefault());
+    // `reset` fires before controls are reset; apply on the next task.
+    form.addEventListener('reset', () => setTimeout(() => apply(true), 0));
+    apply(false);
+  }
+</script>

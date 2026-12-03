@@ -1,0 +1,101 @@
+---
+import { productCategories, productCategoryLabels } from '@/entities/product/model/schema.ts';
+interface Props {
+  counts: Record<string, number>;
+}
+const { counts } = Astro.props;
+/** Simple original line icons (no brand imagery). */
+const icon: Record<string, string> = {
+  pokemon: '<path d="M12 3l2.4 5.6L20 9.5l-4.3 3.9L17 19l-5-3-5 3 1.3-5.6L4 9.5l5.6-.9z"/>',
+  maquillaje: '<path d="M9 21h6V11H9zM10 11V6l4-3v8"/>',
+  cosplay:
+    '<path d="M3 8c3-2 15-2 18 0 0 6-3 9-6 9-1.5 0-2-2-3-2s-1.5 2-3 2c-3 0-6-3-6-9z"/><circle cx="8.5" cy="10.5" r="1.3"/><circle cx="15.5" cy="10.5" r="1.3"/>',
+  pelucas: '<path d="M5 20c0-9 2-16 7-16s7 7 7 16M8 20c0-6 1-10 4-11 3 1 4 5 4 11"/>',
+  prints:
+    '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15" cy="8" r="1.5"/>',
+};
+const wash: Record<string, string> = {
+  pokemon: 'from-butter-bg/70',
+  maquillaje: 'from-sakura-soft/70',
+  cosplay: 'from-lilac-soft/80',
+  pelucas: 'from-stock-bg/70',
+  prints: 'from-pre-bg/70',
+};
+const tint: Record<string, string> = {
+  pokemon: 'bg-butter-bg text-butter-ink',
+  maquillaje: 'bg-sakura-soft text-[#9e2a5f]',
+  cosplay: 'bg-lilac-soft text-order-ink',
+  pelucas: 'bg-stock-bg text-stock-ink',
+  prints: 'bg-pre-bg text-pre-ink',
+};
+---
+
+<section class="section-y" aria-labelledby="cats-title">
+  <div class="container-page">
+    <header class="mb-10 max-w-2xl">
+      <p class="eyebrow">✦ Categorías</p>
+      <h2 id="cats-title" class="mt-3 text-4xl sm:text-5xl">
+        Encuentra tu estilo
+      </h2>
+    </header>
+    <ul class="grid grid-cols-2 gap-4 md:grid-cols-6" role="list">
+      {productCategories.map((c, i) => (
+        <li
+          class:list={[
+            'reveal',
+            i < 2 ? 'md:col-span-3' : 'md:col-span-2',
+            i === 4 && 'col-span-2 md:col-span-2',
+          ]}
+        >
+          <a
+            href={`/tienda/?category=${c}`}
+            data-spotlight
+            class:list={[
+              'spotlight group card relative flex h-full min-h-44 flex-col justify-between gap-6 overflow-hidden bg-linear-to-br to-surface p-6 text-ink no-underline transition duration-300 hover:-translate-y-1 hover:text-ink hover:shadow-lift',
+              wash[c],
+            ]}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-6 -bottom-6 size-40 rotate-12 text-ink opacity-[0.05] transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110"
+              set:html={icon[c]}
+            />
+            <span
+              class:list={[
+                'grid size-12 place-items-center rounded-2xl transition-transform duration-300 ease-(--ease-spring) group-hover:rotate-6 group-hover:scale-110',
+                tint[c],
+              ]}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={icon[c]}
+              />
+            </span>
+            <span class="flex items-end justify-between gap-2">
+              <span class="font-display text-xl sm:text-2xl">{productCategoryLabels[c]}</span>
+              <span class="rounded-full bg-surface/80 px-2.5 py-0.5 text-xs font-extrabold text-muted tabular-nums">
+                {counts[c]
+                  ? `${counts[c]} ${counts[c] === 1 ? 'producto' : 'productos'}`
+                  : 'Pronto'}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

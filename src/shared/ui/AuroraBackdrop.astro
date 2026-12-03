@@ -1,0 +1,46 @@
+---
+/**
+ * Ethereal background: slow-drifting blurred colour fields + a few
+ * twinkling stars. Purely decorative, motion stops with reduced motion.
+ */
+interface Props {
+  intensity?: 'soft' | 'full';
+  stars?: boolean;
+}
+const { intensity = 'full', stars = true } = Astro.props;
+const starPositions = [
+  ['top-[12%] left-[8%]', ''],
+  ['top-[22%] right-[14%]', '[animation-delay:1.1s]'],
+  ['top-[64%] left-[18%]', '[animation-delay:2s]'],
+  ['top-[48%] right-[6%]', '[animation-delay:.6s]'],
+  ['bottom-[12%] right-[32%]', '[animation-delay:1.6s]'],
+];
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+  <div
+    class:list={[
+      'absolute -top-1/3 -left-1/4 size-[60rem] rounded-full bg-radial from-moon via-moon/40 to-transparent to-70% motion-safe:animate-drift',
+      intensity === 'soft' ? 'opacity-50' : 'opacity-80',
+    ]}
+  ></div>
+  <div
+    class:list={[
+      'absolute -top-1/4 -right-1/4 size-[50rem] rounded-full bg-radial from-sakura-soft via-sakura-soft/50 to-transparent to-70% motion-safe:animate-drift [animation-delay:-8s]',
+      intensity === 'soft' ? 'opacity-50' : 'opacity-90',
+    ]}
+  ></div>
+  {intensity === 'full' && (
+    <div class="absolute -bottom-1/3 left-1/4 size-[44rem] rounded-full bg-radial from-[#dff3ff] via-[#dff3ff]/40 to-transparent to-70% opacity-70 motion-safe:animate-drift [animation-delay:-14s]" />
+  )}
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(106_60_192/0.09)_1px,transparent_0)] bg-size-[22px_22px] mask-b-from-40% mask-b-to-100%"></div>
+  {stars &&
+    starPositions.map(([pos, delay]) => (
+      <svg
+        viewBox="0 0 24 24"
+        class:list={['absolute size-3 text-orchid-glow motion-safe:animate-twinkle', pos, delay]}
+      >
+        <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor" />
+      </svg>
+    ))}
+</div>

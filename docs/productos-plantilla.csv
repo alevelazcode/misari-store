@@ -1,0 +1,3 @@
+slug,titulo,categoria,disponibilidad,precio,precio_desde,tiempo_estimado,resumen,descripcion,mercado_pago,mercado_libre,consultar,imagen,alt_imagen,destacado,etiqueta
+peluche-ejemplo,Peluche de ejemplo,pokemon,disponible,25.000,no,,Peluche importado de 20 cm.,"Descripción larga, puede tener comas.",https://mpago.la/XXXXXXX,,si,fotos/peluche.jpg,Peluche redondo color crema sobre fondo rosa,si,Nuevo
+peluca-ejemplo,Peluca lila,pelucas,por encargo,42.000,si,20 a 30 días,Peluca larga lila resistente al calor.,,,,si,fotos/peluca.jpg,Peluca larga lila sobre maniquí,no,

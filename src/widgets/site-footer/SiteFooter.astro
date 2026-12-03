@@ -1,0 +1,70 @@
+---
+import { contactNav, legalNav, primaryNav } from '@/app/config/navigation.ts';
+import { getVerifiedSocialLinks } from '@/entities/social/model/queries.ts';
+import SocialLinks from '@/entities/social/ui/SocialLinks.astro';
+import Icon from '@/shared/ui/Icon.astro';
+import Logo from '@/shared/ui/Logo.astro';
+import MisariKitty from '@/shared/ui/MisariKitty.astro';
+const socials = await getVerifiedSocialLinks();
+const year = new Date().getFullYear();
+const linkClass =
+  'inline-flex min-h-11 items-center gap-1.5 text-sm text-night-muted no-underline transition hover:text-night-ink';
+---
+
+<footer class="relative isolate mt-16 overflow-hidden rounded-t-[2.5rem] bg-night text-night-ink">
+  <div
+    aria-hidden="true"
+    class="absolute -top-40 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full bg-radial from-orchid/45 to-transparent to-70%"
+  ></div>
+  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr]">
+    <div>
+      <Logo tone="night" size="md" />
+      <p class="mt-4 max-w-sm text-night-muted">
+        Pequeños tesoros, cosplay, videos y letras. Hecho con cariño desde la luna.
+      </p>
+      <div class="mt-6">
+        <SocialLinks links={socials} tone="night" />
+      </div>
+    </div>
+    <nav aria-labelledby="footer-sections">
+      <p id="footer-sections" class="text-xs font-extrabold tracking-[0.16em] text-moon uppercase">
+        Explorar
+      </p>
+      <ul class="mt-3">
+        {[...primaryNav, contactNav].map((item) => (
+          <li>
+            <a class={linkClass} href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-legal">
+      <p id="footer-legal" class="text-xs font-extrabold tracking-[0.16em] text-moon uppercase">
+        Información
+      </p>
+      <ul class="mt-3">
+        {legalNav.map((item) => (
+          <li>
+            <a class={linkClass} href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class={linkClass} href="/blog/rss.xml">
+            <Icon name="rss" size={14} /> RSS del blog
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container-page flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6">
+    <p class="text-xs text-night-muted">
+      © {year} Misari Gami. Textos e imágenes pertenecen a sus autoras y autores; los créditos se
+      indican en cada publicación.
+    </p>
+    <MisariKitty size={40} mood="sleepy" />
+  </div>
+</footer>

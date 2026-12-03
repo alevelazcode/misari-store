@@ -1,0 +1,106 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import HowToBuy from '@/widgets/how-to-buy/HowToBuy.astro';
+import EmptyState from '@/shared/ui/EmptyState.astro';
+import ProductCard from '@/entities/product/ui/ProductCard.astro';
+import CollectionFilter from '@/features/collection-filter/ui/CollectionFilter.astro';
+import SegmentTabs from './SegmentTabs.astro';
+import { getVisibleProducts, productsInSegment } from '@/entities/product/model/queries.ts';
+import { productCategories, productCategoryLabels } from '@/entities/product/model/schema.ts';
+import { shopSegments, type ShopSegmentId } from '@/entities/product/model/availability.ts';
+
+interface Props {
+  segment: ShopSegmentId;
+}
+const { segment } = Astro.props;
+const meta = shopSegments.find((s) => s.id === segment)!;
+const all = await getVisibleProducts();
+const products = productsInSegment(all, segment);
+const counts = Object.fromEntries(
+  shopSegments.map((s) => [s.id, productsInSegment(all, s.id).length]),
+) as Record<ShopSegmentId, number>;
+const cats = new Set(products.map((p) => p.data.category));
+const facets = [
+  {
+    key: 'category',
+    label: 'Categoría',
+    options: productCategories
+      .filter((c) => cats.has(c))
+      .map((c) => ({ value: c, label: productCategoryLabels[c] })),
+  },
+];
+const isRoot = segment === 'todo';
+---
+
+<BaseLayout
+  title={isRoot ? 'Tienda' : `${meta.title} — Tienda`}
+  description={`${meta.description} Merch de Pokémon importado, maquillaje, pelucas, accesorios y prints de cosplay. Pago en Mercado Pago o Mercado Libre.`}
+>
+  <PageHeader
+    eyebrow="Tienda Misari"
+    title={isRoot ? 'Pequeños tesoros' : meta.title}
+    lede={
+      isRoot
+        ? 'Pokémon importado, maquillaje, pelucas, accesorios y prints de cosplay. Elige si lo quieres ya, en preventa o por encargo.'
+        : meta.description
+    }
+    crumbs={
+      isRoot
+        ? [{ label: 'Tienda', href: '/tienda/' }]
+        : [
+            { label: 'Tienda', href: '/tienda/' },
+            { label: meta.title, href: meta.path },
+          ]
+    }
+  >
+    <div class="mt-8">
+      <SegmentTabs active={segment} counts={counts} />
+    </div>
+  </PageHeader>
+
+  <section class="container-page pb-20" aria-label="Productos">
+    {products.length > 0 ? (
+      <>
+        <CollectionFilter
+          targetId="product-list"
+          facets={facets}
+          noun={{ one: 'producto', many: 'productos' }}
+        />
+        <ul
+          id="product-list"
+          role="list"
+          class="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 xl:grid-cols-4"
+        >
+          {products.map((product, i) => (
+            <li class="reveal">
+              <ProductCard product={product} headingLevel="h2" priority={i === 0} />
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <EmptyState
+        title={
+          isRoot ? 'La tienda abre muy pronto' : `Nada en ${meta.label.toLowerCase()} por ahora`
+        }
+        message={
+          isRoot
+            ? 'Estoy preparando los primeros productos. Si buscas algo en particular, escríbeme y te cuento qué puedo conseguir.'
+            : 'Mira el resto de la tienda o escríbeme para hacer un encargo.'
+        }
+      >
+        {!isRoot && (
+          <a class="btn btn-ghost" href="/tienda/">
+            Ver toda la tienda
+          </a>
+        )}
+        <a class="btn btn-primary" href="/contacto/?motivo=tienda">
+          Consultar un encargo
+        </a>
+      </EmptyState>
+    )}
+  </section>
+
+  <HowToBuy />
+</BaseLayout>

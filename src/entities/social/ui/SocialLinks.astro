@@ -1,0 +1,40 @@
+---
+import type { SocialLink } from '../model/queries.ts';
+import Icon, { type IconName } from '@/shared/ui/Icon.astro';
+
+interface Props {
+  links: SocialLink[];
+  tone?: 'light' | 'night';
+  showHandles?: boolean;
+}
+const { links, tone = 'light', showHandles = false } = Astro.props;
+const iconFor = (platform: string): IconName =>
+  platform === 'youtube' || platform === 'instagram' || platform === 'tiktok' ? platform : 'link';
+---
+
+{links.length > 0 && (
+  <ul class="flex flex-wrap gap-2">
+    {links.map((link) => (
+      <li>
+        <a
+          href={link.data.url}
+          target="_blank"
+          rel="noopener noreferrer me"
+          class:list={[
+            'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-bold no-underline transition',
+            tone === 'night'
+              ? 'border-white/15 bg-white/5 text-night-ink hover:bg-white/10 hover:text-night-ink'
+              : 'border-line bg-surface text-ink hover:border-orchid/40 hover:text-orchid',
+          ]}
+        >
+          <Icon name={iconFor(link.data.platform)} size={18} />
+          {link.data.label}
+          {showHandles && link.data.handle && (
+            <span class="font-normal opacity-80">{link.data.handle}</span>
+          )}
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

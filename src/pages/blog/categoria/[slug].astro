@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import BlogFeed from '@/widgets/blog-feed/BlogFeed.astro';
+import { loadBlogIndex } from '@/widgets/blog-feed/blog-pages.ts';
+
+export const getStaticPaths = (async () => {
+  const { categories } = await loadBlogIndex();
+  return categories.map((c) => ({
+    params: { slug: c.id },
+    props: { categoryId: c.id, label: c.label },
+  }));
+}) satisfies GetStaticPaths;
+
+const { categoryId, label } = Astro.props;
+const { posts, categories, tags, labels } = await loadBlogIndex();
+const filtered = posts.filter((p) => p.data.categories.includes(categoryId));
+---
+
+<BaseLayout
+  title={`${label} — Blog`}
+  description={`Textos de Misari Gami en la categoría «${label}»: ${filtered.length} publicaciones.`}
+>
+  <PageHeader
+    eyebrow="Categoría"
+    title={label}
+    lede={`${filtered.length} ${filtered.length === 1 ? 'publicación' : 'publicaciones'}.`}
+    crumbs={[
+      { label: 'Blog', href: '/blog/' },
+      { label, href: `/blog/categoria/${categoryId}/` },
+    ]}
+  />
+  <section class="container-page pb-20" aria-label="Publicaciones">
+    <BlogFeed
+      posts={filtered}
+      categoryLabels={labels.categories}
+      categories={categories}
+      tags={tags}
+      activeCategory={categoryId}
+    />
+  </section>
+</BaseLayout>

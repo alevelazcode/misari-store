@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import AuroraBackdrop from '@/shared/ui/AuroraBackdrop.astro';
+import MisariKitty from '@/shared/ui/MisariKitty.astro';
+import ProductCard from '@/entities/product/ui/ProductCard.astro';
+import { getVisibleProducts } from '@/entities/product/model/queries.ts';
+const products = (await getVisibleProducts())
+  .filter((p) => p.data.availability !== 'agotado')
+  .slice(0, 4);
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de lugar."
+  noindex
+>
+  <section class="relative isolate overflow-hidden py-20 text-center">
+    <AuroraBackdrop />
+    <div class="container-narrow">
+      <MisariKitty size={128} mood="sleepy" class="mx-auto motion-safe:animate-float" />
+      <p class="eyebrow mt-6">Error 404</p>
+      <h1 class="mx-auto mt-3 max-w-[18ch] text-5xl sm:text-6xl">
+        Esta página se perdió entre las estrellas
+      </h1>
+      <p class="lede mx-auto mt-5">
+        Puede que el enlace sea antiguo: el sitio cambió de estructura. Los textos del blog ahora
+        viven en
+        <a href="/blog/">/blog/</a>.
+      </p>
+      <nav aria-label="Secciones sugeridas" class="mt-8 flex flex-wrap justify-center gap-3">
+        <a class="btn btn-primary" href="/tienda/">
+          Ir a la tienda
+        </a>
+        <a class="btn btn-ghost" href="/">
+          Inicio
+        </a>
+        <a class="btn btn-ghost" href="/blog/">
+          Blog
+        </a>
+        <a class="btn btn-ghost" href="/contacto/">
+          Contacto
+        </a>
+      </nav>
+    </div>
+  </section>
+  {products.length > 0 && (
+    <section class="container-page pb-20" aria-labelledby="recent-title">
+      <h2 id="recent-title" class="mb-6 text-3xl">
+        Quizás te guste
+      </h2>
+      <ul class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4" role="list">
+        {products.map((p) => (
+          <li>
+            <ProductCard product={p} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

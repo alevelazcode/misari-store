@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import ContactForm from '@/features/contact-form/ui/ContactForm.astro';
+import SocialLinks from '@/entities/social/ui/SocialLinks.astro';
+import MisariKitty from '@/shared/ui/MisariKitty.astro';
+import { getVerifiedSocialLinks } from '@/entities/social/model/queries.ts';
+const socials = await getVerifiedSocialLinks();
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Escríbele a Misari Gami para encargos, consultas de la tienda, colaboraciones, cosplay o fotografía."
+>
+  <!-- Intro copy migrated verbatim (abridged) from https://misarigami.com/contacto/ on 2026-12-02. -->
+  <PageHeader
+    eyebrow="Contacto"
+    title="¡Moshi moshi!"
+    lede="Gracias por venir a mi rinconcito en la web^^ ¿Tienes alguna duda o sugerencia? Sea por la razón que sea, ¡puedes contactarme y responderé lo antes posible!"
+    crumbs={[{ label: 'Contacto', href: '/contacto/' }]}
+  />
+  <div class="container-page grid gap-8 pb-20 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
+    <section aria-labelledby="form-title" class="card p-6 sm:p-10">
+      <h2 id="form-title" class="mb-6 text-3xl">
+        Envíame un mensaje
+      </h2>
+      <ContactForm />
+    </section>
+    <aside
+      aria-labelledby="social-title"
+      class="card grid gap-4 bg-linear-to-br from-blush to-mist p-6 sm:p-8 lg:sticky lg:top-24"
+    >
+      <MisariKitty size={72} mood="happy" class="motion-safe:animate-float" />
+      <h2 id="social-title" class="text-3xl">
+        Redes
+      </h2>
+      <p class="text-muted">También puedes escribirme por mensaje directo.</p>
+      <SocialLinks links={socials} showHandles />
+      <p class="text-sm text-muted">
+        Para encargos, cuéntame qué producto o personaje buscas. Para colaboraciones, el tipo de
+        propuesta, fechas y plataformas.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>

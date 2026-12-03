@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-12-02T23:26:53.364Z",
+  "source": "https://misarigami.com/wp-json/wp/v2 (public REST API)",
+  "counts": {
+    "postsDiscovered": 96,
+    "postsPublished": 80,
+    "postsDraftForReview": 16,
+    "pagesDiscovered": 9,
+    "categoriesUsed": 32,
+    "tagsUsed": 182,
+    "coverImagesReferenced": 95,
+    "inlineImagesOmitted": 101,
+    "linksRewritten": 8,
+    "redirects": 314
+  },
+  "drafts": [
+    {
+      "slug": "12-tips-para-curar-labios-secos",
+      "title": "12 TIPS PARA CURAR LABIOS SECOS",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "cameronboycerip",
+      "title": "#CameronBoyceRIP",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "como-eliminar-los-huecos-y-manchas-de-las-espinillas-acne",
+      "title": "COMO ELIMINAR LOS HUECOS Y MANCHAS DE LAS ESPINILLAS (ACNÉ)",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "que-debes-evitar-ingerir-para-prevenir-el-acne",
+      "title": "QUÉ DEBES EVITAR INGERIR PARA PREVENIR EL ACNÉ",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "vuelos-en-aviones-de-combate-para-turistas",
+      "title": "Vuelos en Aviones de Combate para Turistas",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "truco-para-adelgazar-hechizo",
+      "title": "Truco para Adelgazar (Hechizo)",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "como-elegir-un-buen-dia-para-una-operacion-quirurgica",
+      "title": "¿Cómo elegir un buen día para una operación quirúrgica?",
+      "reasons": [
+        "Touches on medical decisions: needs owner review before republishing."
+      ]
+    },
+    {
+      "slug": "crioterapia-estetica",
+      "title": "Crioterapia Estética",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "aparece-finalmente-un-rival-para-netflix-gracias-a-disney",
+      "title": "APARECE FINALMENTE UN RIVAL PARA NETFLIX LLAMADO DISNEY+",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "juego-gratis-pes2020-en-steam",
+      "title": "JUEGO GRATIS PES2020 EN STEAM",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "muere-nina-prodigio-de-microsoft",
+      "title": "Muere niña prodigio de Microsoft",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "prevenciones-que-deberias-tomar-en-cuenta-con-el-coronavirus-covid-19",
+      "title": "Prevenciones que deberías tomar en cuenta con el Coronavirus (Covid-19)",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "hablemos-de-enfoques-del-coronavirus-mas-alla-de-la-enfermedad-en-si",
+      "title": "Hablemos de enfoques del Coronavirus, más allá de la enfermedad en sí.",
+      "reasons": [
+        "Health/beauty advice: needs owner (and ideally professional) review before republishing."
+      ]
+    },
+    {
+      "slug": "ps5-se-revelan-por-error-fecha-de-lanzamiento-y-mas-datos-intrigantes",
+      "title": "PS5: Revelan fecha de lanzamiento y ¡más datos intrigantes!",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "catalogo-de-los-primeros-11-juegos-que-estaran-disponibles-para-la-ps5",
+      "title": "Catálogo de los primeros 11 juegos que estarán disponibles para la PS5",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    },
+    {
+      "slug": "otros-titulos-para-la-playstation-5-que-no-te-debes-perder",
+      "title": "¡Otros títulos para la PlayStation 5 que no te debes perder!",
+      "reasons": [
+        "Dated news/promotional content: confirm it is still accurate and fully owner-written."
+      ]
+    }
+  ],
+  "droppedEmbeds": [],
+  "emptyPages": [
+    "https://misarigami.com/proyecto-resiliencia/",
+    "https://misarigami.com/fandubs/",
+    "https://misarigami.com/ebooks/",
+    "https://misarigami.com/fotografia/",
+    "https://misarigami.com/portafolio/"
+  ],
+  "notMigrated": [
+    "Comments (not exposed publicly in a reusable form; request a WXR export if wanted)",
+    "Images (rights unverified; see migration/media-manifest.json and `pnpm migrate:promote`)",
+    "Legal/cookie page (references a previous domain; replaced by new templates pending legal review)"
+  ]
+}

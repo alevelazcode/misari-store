@@ -1,0 +1,20 @@
+---
+import { providerNotice, type EmbedProvider } from '../model/embeds.ts';
+interface Props {
+  id: string;
+  provider: EmbedProvider;
+  tone?: 'light' | 'night';
+}
+const { id, provider, tone = 'light' } = Astro.props;
+---
+
+<p
+  id={id}
+  class:list={[
+    'mb-5 flex max-w-[60ch] items-start gap-2 text-sm',
+    tone === 'night' ? 'text-night-muted' : 'text-muted',
+  ]}
+>
+  <span aria-hidden="true">🔒</span>
+  <span>{providerNotice[provider]}</span>
+</p>

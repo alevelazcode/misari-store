@@ -1,0 +1,62 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  id?: string;
+  level?: 'h1' | 'h2';
+  intro?: string;
+  link?: { href: string; label: string } | undefined;
+  align?: 'start' | 'center';
+  tone?: 'light' | 'night';
+}
+const {
+  eyebrow,
+  title,
+  id,
+  level = 'h2',
+  intro,
+  link,
+  align = 'start',
+  tone = 'light',
+} = Astro.props;
+const Heading = level;
+const center = align === 'center';
+---
+
+<header
+  class:list={[
+    'mb-10 flex flex-wrap items-end gap-x-8 gap-y-4 sm:mb-12',
+    center ? 'flex-col items-center text-center' : 'justify-between',
+  ]}
+>
+  <div class:list={['max-w-2xl', center && 'mx-auto']}>
+    {eyebrow && <p class:list={['eyebrow', tone === 'night' && 'text-moon']}>✦ {eyebrow}</p>}
+    <Heading
+      id={id}
+      class:list={['mt-3 text-4xl sm:text-5xl', tone === 'night' && 'text-night-ink']}
+    >
+      <slot name="title">{title}</slot>
+    </Heading>
+    {intro && (
+      <p
+        class:list={[
+          'mt-4 text-lg leading-relaxed',
+          tone === 'night' ? 'text-night-muted' : 'text-muted',
+        ]}
+      >
+        {intro}
+      </p>
+    )}
+  </div>
+  {link && (
+    <a
+      class:list={['group text-link', tone === 'night' && 'text-moon hover:text-night-ink']}
+      href={link.href}
+    >
+      {link.label}
+      <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
+        →
+      </span>
+    </a>
+  )}
+</header>

@@ -1,0 +1,912 @@
+[
+  {
+    "id": "2019",
+    "label": "2019",
+    "legacyUrl": "/tag/2019/"
+  },
+  {
+    "id": "abhasa",
+    "label": "Abhasa",
+    "legacyUrl": "/tag/abhasa/"
+  },
+  {
+    "id": "acne",
+    "label": "Acné",
+    "legacyUrl": "/tag/acne/"
+  },
+  {
+    "id": "actividad-al-aire-libre",
+    "label": "Actividad al Aire Libre",
+    "legacyUrl": "/tag/actividad-al-aire-libre/"
+  },
+  {
+    "id": "acuario",
+    "label": "Acuario",
+    "legacyUrl": "/tag/acuario/"
+  },
+  {
+    "id": "adam-sandler",
+    "label": "Adam Sandler",
+    "legacyUrl": "/tag/adam-sandler/"
+  },
+  {
+    "id": "adelgazar",
+    "label": "Adelgazar",
+    "legacyUrl": "/tag/adelgazar/"
+  },
+  {
+    "id": "adolescencia",
+    "label": "Adolescencia",
+    "legacyUrl": "/tag/adolescencia/"
+  },
+  {
+    "id": "aeronautica",
+    "label": "Aeronáutica",
+    "legacyUrl": "/tag/aeronautica/"
+  },
+  {
+    "id": "agradecimiento",
+    "label": "Agradecimiento",
+    "legacyUrl": "/tag/agradecimiento/"
+  },
+  {
+    "id": "alimentacion-saludable",
+    "label": "Alimentación Saludable",
+    "legacyUrl": "/tag/alimentacion-saludable/"
+  },
+  {
+    "id": "ambiente-marino",
+    "label": "Ambiente Marino",
+    "legacyUrl": "/tag/ambiente-marino/"
+  },
+  {
+    "id": "analisis",
+    "label": "Análisis",
+    "legacyUrl": "/tag/analisis/"
+  },
+  {
+    "id": "animales",
+    "label": "Animales",
+    "legacyUrl": "/tag/animales/"
+  },
+  {
+    "id": "antropologia",
+    "label": "Antropología",
+    "legacyUrl": "/tag/antropologia/"
+  },
+  {
+    "id": "aplicaciones",
+    "label": "Aplicaciones (App)",
+    "legacyUrl": "/tag/aplicaciones/"
+  },
+  {
+    "id": "aprender-idiomas",
+    "label": "Aprender Idiomas",
+    "legacyUrl": "/tag/aprender-idiomas/"
+  },
+  {
+    "id": "argentina",
+    "label": "Argentina",
+    "legacyUrl": "/tag/argentina/"
+  },
+  {
+    "id": "arroz",
+    "label": "Arroz",
+    "legacyUrl": "/tag/arroz/"
+  },
+  {
+    "id": "arte",
+    "label": "Arte",
+    "legacyUrl": "/tag/arte/"
+  },
+  {
+    "id": "asatru",
+    "label": "Asatrú",
+    "legacyUrl": "/tag/asatru/"
+  },
+  {
+    "id": "astrologia",
+    "label": "Astrología",
+    "legacyUrl": "/tag/astrologia/"
+  },
+  {
+    "id": "astronomia",
+    "label": "Astronomía",
+    "legacyUrl": "/tag/astronomia/"
+  },
+  {
+    "id": "aviacion",
+    "label": "Aviación",
+    "legacyUrl": "/tag/aviacion/"
+  },
+  {
+    "id": "ayuno",
+    "label": "Ayuno",
+    "legacyUrl": "/tag/ayuno/"
+  },
+  {
+    "id": "basado-en-hechos-reales",
+    "label": "Basado en Hechos Reales",
+    "legacyUrl": "/tag/basado-en-hechos-reales/"
+  },
+  {
+    "id": "bethesda-softworks-llc",
+    "label": "Bethesda Softworks LLC",
+    "legacyUrl": "/tag/bethesda-softworks-llc/"
+  },
+  {
+    "id": "bienestar",
+    "label": "Bienestar",
+    "legacyUrl": "/tag/bienestar/"
+  },
+  {
+    "id": "bill-gates",
+    "label": "Bill Gates",
+    "legacyUrl": "/tag/bill-gates/"
+  },
+  {
+    "id": "biografias",
+    "label": "Biografías",
+    "legacyUrl": "/tag/biografias/"
+  },
+  {
+    "id": "biologia",
+    "label": "Biología",
+    "legacyUrl": "/tag/biologia/"
+  },
+  {
+    "id": "bitacora-de-vida",
+    "label": "Bitácora de Vida",
+    "legacyUrl": "/tag/bitacora-de-vida/"
+  },
+  {
+    "id": "buenos-aires",
+    "label": "Buenos Aires",
+    "legacyUrl": "/tag/buenos-aires/"
+  },
+  {
+    "id": "calidad-de-vida",
+    "label": "Calidad de Vida",
+    "legacyUrl": "/tag/calidad-de-vida/"
+  },
+  {
+    "id": "cartas-al-viento",
+    "label": "Cartas al Viento",
+    "legacyUrl": "/tag/cartas-al-viento/"
+  },
+  {
+    "id": "casa-de-te",
+    "label": "Casa de Té",
+    "legacyUrl": "/tag/casa-de-te/"
+  },
+  {
+    "id": "catalogo",
+    "label": "Catálogo",
+    "legacyUrl": "/tag/catalogo/"
+  },
+  {
+    "id": "ciencia-ficcion-espacial",
+    "label": "Ciencia Ficción Espacial",
+    "legacyUrl": "/tag/ciencia-ficcion-espacial/"
+  },
+  {
+    "id": "circuitos",
+    "label": "Circuitos",
+    "legacyUrl": "/tag/circuitos/"
+  },
+  {
+    "id": "comedia",
+    "label": "Comedia",
+    "legacyUrl": "/tag/comedia/"
+  },
+  {
+    "id": "conciencia",
+    "label": "Conciencia",
+    "legacyUrl": "/tag/conciencia/"
+  },
+  {
+    "id": "conducta-humana",
+    "label": "Conducta Humana",
+    "legacyUrl": "/tag/conducta-humana/"
+  },
+  {
+    "id": "consejos-de-belleza",
+    "label": "Consejos de Belleza",
+    "legacyUrl": "/tag/consejos-de-belleza/"
+  },
+  {
+    "id": "conversando-con-nadie",
+    "label": "Conversando con Nadie",
+    "legacyUrl": "/tag/conversando-con-nadie/"
+  },
+  {
+    "id": "covid-19",
+    "label": "Covid-19",
+    "legacyUrl": "/tag/covid-19/"
+  },
+  {
+    "id": "crioterapia",
+    "label": "Crioterapia",
+    "legacyUrl": "/tag/crioterapia/"
+  },
+  {
+    "id": "cronologia",
+    "label": "Cronología",
+    "legacyUrl": "/tag/cronologia/"
+  },
+  {
+    "id": "cuidado-de-la-piel",
+    "label": "Cuidado de la Piel",
+    "legacyUrl": "/tag/cuidado-de-la-piel/"
+  },
+  {
+    "id": "cuidado-personal",
+    "label": "Cuidado Personal",
+    "legacyUrl": "/tag/cuidado-personal/"
+  },
+  {
+    "id": "cultura-celta",
+    "label": "Cultura Celta",
+    "legacyUrl": "/tag/cultura-celta/"
+  },
+  {
+    "id": "cultura-gamer",
+    "label": "Cultura Gamer",
+    "legacyUrl": "/tag/cultura-gamer/"
+  },
+  {
+    "id": "cultura-japonesa",
+    "label": "Cultura Japonesa",
+    "legacyUrl": "/tag/cultura-japonesa/"
+  },
+  {
+    "id": "cultura-otaku",
+    "label": "Cultura Otaku",
+    "legacyUrl": "/tag/cultura-otaku/"
+  },
+  {
+    "id": "cultura-vikinga",
+    "label": "Cultura Vikinga",
+    "legacyUrl": "/tag/cultura-vikinga/"
+  },
+  {
+    "id": "curiosidades",
+    "label": "Curiosidades",
+    "legacyUrl": "/tag/curiosidades/"
+  },
+  {
+    "id": "definiciones",
+    "label": "Definiciones",
+    "legacyUrl": "/tag/definiciones/"
+  },
+  {
+    "id": "descuentos",
+    "label": "Descuentos",
+    "legacyUrl": "/tag/descuentos/"
+  },
+  {
+    "id": "dieta",
+    "label": "Dieta",
+    "legacyUrl": "/tag/dieta/"
+  },
+  {
+    "id": "diosa-madre",
+    "label": "Diosa Madre",
+    "legacyUrl": "/tag/diosa-madre/"
+  },
+  {
+    "id": "disney",
+    "label": "Disney",
+    "legacyUrl": "/tag/disney/"
+  },
+  {
+    "id": "disney-3",
+    "label": "Disney+",
+    "legacyUrl": "/tag/disney-3/"
+  },
+  {
+    "id": "doramas",
+    "label": "Doramas",
+    "legacyUrl": "/tag/doramas/"
+  },
+  {
+    "id": "dovahtinvaak",
+    "label": "Dovahtinvaak",
+    "legacyUrl": "/tag/dovahtinvaak/"
+  },
+  {
+    "id": "druidismo",
+    "label": "Druidismo",
+    "legacyUrl": "/tag/druidismo/"
+  },
+  {
+    "id": "eddas",
+    "label": "Eddas",
+    "legacyUrl": "/tag/eddas/"
+  },
+  {
+    "id": "educacion-parental",
+    "label": "Educación Parental",
+    "legacyUrl": "/tag/educacion-parental/"
+  },
+  {
+    "id": "el-hobbit",
+    "label": "El Hobbit",
+    "legacyUrl": "/tag/el-hobbit/"
+  },
+  {
+    "id": "espiritualidad",
+    "label": "Espiritualidad",
+    "legacyUrl": "/tag/espiritualidad/"
+  },
+  {
+    "id": "estrenos",
+    "label": "Estrenos",
+    "legacyUrl": "/tag/estrenos/"
+  },
+  {
+    "id": "europa-del-este",
+    "label": "Europa del Este",
+    "legacyUrl": "/tag/europa-del-este/"
+  },
+  {
+    "id": "extraterrestres",
+    "label": "Extraterrestres",
+    "legacyUrl": "/tag/extraterrestres/"
+  },
+  {
+    "id": "fechas-importantes",
+    "label": "Fechas Importantes",
+    "legacyUrl": "/tag/fechas-importantes/"
+  },
+  {
+    "id": "fenomeno-cultural",
+    "label": "Fenómeno Cultural",
+    "legacyUrl": "/tag/fenomeno-cultural/"
+  },
+  {
+    "id": "fenomeno-humano",
+    "label": "Fenómeno Humano",
+    "legacyUrl": "/tag/fenomeno-humano/"
+  },
+  {
+    "id": "fenomeno-social",
+    "label": "Fenómeno Social",
+    "legacyUrl": "/tag/fenomeno-social/"
+  },
+  {
+    "id": "fenomenologia",
+    "label": "Fenomenología",
+    "legacyUrl": "/tag/fenomenologia/"
+  },
+  {
+    "id": "festivales-paganos",
+    "label": "Festivales Paganos",
+    "legacyUrl": "/tag/festivales-paganos/"
+  },
+  {
+    "id": "filosofia",
+    "label": "Filosofía",
+    "legacyUrl": "/tag/filosofia/"
+  },
+  {
+    "id": "folklore",
+    "label": "Folklore",
+    "legacyUrl": "/tag/folklore/"
+  },
+  {
+    "id": "forma-de-vida",
+    "label": "Forma de Vida",
+    "legacyUrl": "/tag/forma-de-vida/"
+  },
+  {
+    "id": "frases",
+    "label": "Frases",
+    "legacyUrl": "/tag/frases/"
+  },
+  {
+    "id": "frutas",
+    "label": "Frutas",
+    "legacyUrl": "/tag/frutas/"
+  },
+  {
+    "id": "gaia",
+    "label": "Gaia",
+    "legacyUrl": "/tag/gaia/"
+  },
+  {
+    "id": "habla-interior-al-descubierto",
+    "label": "Habla interior al descubierto",
+    "legacyUrl": "/tag/habla-interior-al-descubierto/"
+  },
+  {
+    "id": "hechizos-y-conjuros",
+    "label": "Hechizos y Conjuros",
+    "legacyUrl": "/tag/hechizos-y-conjuros/"
+  },
+  {
+    "id": "ingenieria",
+    "label": "Ingeniería",
+    "legacyUrl": "/tag/ingenieria/"
+  },
+  {
+    "id": "j-drama",
+    "label": "J-Drama",
+    "legacyUrl": "/tag/j-drama/"
+  },
+  {
+    "id": "jardines",
+    "label": "Jardines",
+    "legacyUrl": "/tag/jardines/"
+  },
+  {
+    "id": "juego-de-palabras",
+    "label": "Juego de Palabras",
+    "legacyUrl": "/tag/juego-de-palabras/"
+  },
+  {
+    "id": "juegos-de-pc",
+    "label": "Juegos de PC",
+    "legacyUrl": "/tag/juegos-de-pc/"
+  },
+  {
+    "id": "juegos-deportivos",
+    "label": "Juegos Deportivos",
+    "legacyUrl": "/tag/juegos-deportivos/"
+  },
+  {
+    "id": "juegos-en-linea",
+    "label": "Juegos en Línea",
+    "legacyUrl": "/tag/juegos-en-linea/"
+  },
+  {
+    "id": "juegos-gratis",
+    "label": "Juegos Gratis",
+    "legacyUrl": "/tag/juegos-gratis/"
+  },
+  {
+    "id": "juegos-playstation",
+    "label": "Juegos para PlayStation",
+    "legacyUrl": "/tag/juegos-playstation/"
+  },
+  {
+    "id": "legados-de-lorien",
+    "label": "Legados de Lorien",
+    "legacyUrl": "/tag/legados-de-lorien/"
+  },
+  {
+    "id": "lenguaje",
+    "label": "Lenguaje",
+    "legacyUrl": "/tag/lenguaje/"
+  },
+  {
+    "id": "libros-de-ciencia-ficcion",
+    "label": "Libros de Ciencia Ficción",
+    "legacyUrl": "/tag/libros-de-ciencia-ficcion/"
+  },
+  {
+    "id": "life-action",
+    "label": "Life Action",
+    "legacyUrl": "/tag/life-action/"
+  },
+  {
+    "id": "lirica",
+    "label": "Lírica",
+    "legacyUrl": "/tag/lirica/"
+  },
+  {
+    "id": "literatura-anglosajona",
+    "label": "Literatura Anglosajona",
+    "legacyUrl": "/tag/literatura-anglosajona/"
+  },
+  {
+    "id": "literatura-juvenil",
+    "label": "Literatura Juvenil",
+    "legacyUrl": "/tag/literatura-juvenil/"
+  },
+  {
+    "id": "madre-naturaleza",
+    "label": "Madre Naturaleza",
+    "legacyUrl": "/tag/madre-naturaleza/"
+  },
+  {
+    "id": "magia",
+    "label": "Magia",
+    "legacyUrl": "/tag/magia/"
+  },
+  {
+    "id": "magia-de-la-luna",
+    "label": "Magia de la Luna",
+    "legacyUrl": "/tag/magia-de-la-luna/"
+  },
+  {
+    "id": "maquillaje",
+    "label": "Maquillaje",
+    "legacyUrl": "/tag/maquillaje/"
+  },
+  {
+    "id": "medio-ambiente",
+    "label": "Medio Ambiente",
+    "legacyUrl": "/tag/medio-ambiente/"
+  },
+  {
+    "id": "mejora-en-la-comunicacion",
+    "label": "Mejora en la Comunicación",
+    "legacyUrl": "/tag/mejora-en-la-comunicacion/"
+  },
+  {
+    "id": "microsoft",
+    "label": "Microsoft",
+    "legacyUrl": "/tag/microsoft/"
+  },
+  {
+    "id": "moda",
+    "label": "Moda",
+    "legacyUrl": "/tag/moda/"
+  },
+  {
+    "id": "motivacion",
+    "label": "Motivación",
+    "legacyUrl": "/tag/motivacion/"
+  },
+  {
+    "id": "narrando-lo-escrito",
+    "label": "Narrando lo escrito",
+    "legacyUrl": "/tag/narrando-lo-escrito/"
+  },
+  {
+    "id": "navidad",
+    "label": "Navidad",
+    "legacyUrl": "/tag/navidad/"
+  },
+  {
+    "id": "netflix",
+    "label": "Netflix",
+    "legacyUrl": "/tag/netflix/"
+  },
+  {
+    "id": "nordicos",
+    "label": "Nórdicos",
+    "legacyUrl": "/tag/nordicos/"
+  },
+  {
+    "id": "normas-del-vestir",
+    "label": "Normas del Vestir",
+    "legacyUrl": "/tag/normas-del-vestir/"
+  },
+  {
+    "id": "obituario",
+    "label": "Obituario",
+    "legacyUrl": "/tag/obituario/"
+  },
+  {
+    "id": "opinion-personal",
+    "label": "Opinión Personal",
+    "legacyUrl": "/tag/opinion-personal/"
+  },
+  {
+    "id": "oracion",
+    "label": "Oración",
+    "legacyUrl": "/tag/oracion/"
+  },
+  {
+    "id": "ornitologia",
+    "label": "Ornitología",
+    "legacyUrl": "/tag/ornitologia/"
+  },
+  {
+    "id": "outfits",
+    "label": "Outfits",
+    "legacyUrl": "/tag/outfits/"
+  },
+  {
+    "id": "paganismo",
+    "label": "Paganismo",
+    "legacyUrl": "/tag/paganismo/"
+  },
+  {
+    "id": "pakistan",
+    "label": "Pakistán",
+    "legacyUrl": "/tag/pakistan/"
+  },
+  {
+    "id": "palabras-a-si-misma",
+    "label": "Palabras a sí misma",
+    "legacyUrl": "/tag/palabras-a-si-misma/"
+  },
+  {
+    "id": "para-el-hogar",
+    "label": "Para el Hogar",
+    "legacyUrl": "/tag/para-el-hogar/"
+  },
+  {
+    "id": "para-mama",
+    "label": "Para Mamá",
+    "legacyUrl": "/tag/para-mama/"
+  },
+  {
+    "id": "peliculas-de-comedia",
+    "label": "Películas de Comedia",
+    "legacyUrl": "/tag/peliculas-de-comedia/"
+  },
+  {
+    "id": "peliculas-de-romance",
+    "label": "Películas de Romance",
+    "legacyUrl": "/tag/peliculas-de-romance/"
+  },
+  {
+    "id": "peliculas-francesas",
+    "label": "Películas Francesas",
+    "legacyUrl": "/tag/peliculas-francesas/"
+  },
+  {
+    "id": "pittacus-lore",
+    "label": "Pittacus Lore",
+    "legacyUrl": "/tag/pittacus-lore/"
+  },
+  {
+    "id": "planeta-tierra",
+    "label": "Planeta Tierra",
+    "legacyUrl": "/tag/planeta-tierra/"
+  },
+  {
+    "id": "playstation",
+    "label": "PlayStation",
+    "legacyUrl": "/tag/playstation/"
+  },
+  {
+    "id": "poesia",
+    "label": "Poesía",
+    "legacyUrl": "/tag/poesia/"
+  },
+  {
+    "id": "politeismo",
+    "label": "Politeísmo",
+    "legacyUrl": "/tag/politeismo/"
+  },
+  {
+    "id": "politica-ambiental",
+    "label": "Política Ambiental",
+    "legacyUrl": "/tag/politica-ambiental/"
+  },
+  {
+    "id": "pronombres",
+    "label": "Pronombres",
+    "legacyUrl": "/tag/pronombres/"
+  },
+  {
+    "id": "ps5",
+    "label": "Ps5",
+    "legacyUrl": "/tag/ps5/"
+  },
+  {
+    "id": "psicologia",
+    "label": "Psicología",
+    "legacyUrl": "/tag/psicologia/"
+  },
+  {
+    "id": "recapitulacion",
+    "label": "Recapitulación",
+    "legacyUrl": "/tag/recapitulacion/"
+  },
+  {
+    "id": "recomendaciones",
+    "label": "Recomendaciones",
+    "legacyUrl": "/tag/recomendaciones/"
+  },
+  {
+    "id": "recurso-psicoeducativo",
+    "label": "Recurso Psicoeducativo",
+    "legacyUrl": "/tag/recurso-psicoeducativo/"
+  },
+  {
+    "id": "registro-de-suenos",
+    "label": "Registro de Sueños",
+    "legacyUrl": "/tag/registro-de-suenos/"
+  },
+  {
+    "id": "relaciones",
+    "label": "Relaciones",
+    "legacyUrl": "/tag/relaciones/"
+  },
+  {
+    "id": "relatos",
+    "label": "Relatos",
+    "legacyUrl": "/tag/relatos/"
+  },
+  {
+    "id": "religion",
+    "label": "Religión",
+    "legacyUrl": "/tag/religion/"
+  },
+  {
+    "id": "review-de-doramas",
+    "label": "Review de Doramas",
+    "legacyUrl": "/tag/review-de-doramas/"
+  },
+  {
+    "id": "review-de-peliculas-de-comedia",
+    "label": "Review de Películas de Comedia",
+    "legacyUrl": "/tag/review-de-peliculas-de-comedia/"
+  },
+  {
+    "id": "review-de-peliculas-de-fantasia",
+    "label": "Review de Películas de Fantasía",
+    "legacyUrl": "/tag/review-de-peliculas-de-fantasia/"
+  },
+  {
+    "id": "review-de-series-de-terror",
+    "label": "Review de Series de Terror",
+    "legacyUrl": "/tag/review-de-series-de-terror/"
+  },
+  {
+    "id": "review-de-series-romanticas",
+    "label": "Review de Series Románticas",
+    "legacyUrl": "/tag/review-de-series-romanticas/"
+  },
+  {
+    "id": "rituales",
+    "label": "Rituales",
+    "legacyUrl": "/tag/rituales/"
+  },
+  {
+    "id": "romance",
+    "label": "Romance",
+    "legacyUrl": "/tag/romance/"
+  },
+  {
+    "id": "rusia",
+    "label": "Rusia",
+    "legacyUrl": "/tag/rusia/"
+  },
+  {
+    "id": "saga-de-libros",
+    "label": "Saga de Libros",
+    "legacyUrl": "/tag/saga-de-libros/"
+  },
+  {
+    "id": "salud",
+    "label": "Salud",
+    "legacyUrl": "/tag/salud/"
+  },
+  {
+    "id": "sanscrito-y-pali",
+    "label": "Sánscrito y Pali",
+    "legacyUrl": "/tag/sanscrito-y-pali/"
+  },
+  {
+    "id": "sars-cov-2",
+    "label": "SARS-CoV-2",
+    "legacyUrl": "/tag/sars-cov-2/"
+  },
+  {
+    "id": "senor-de-los-anillos",
+    "label": "Señor de los Anillos",
+    "legacyUrl": "/tag/senor-de-los-anillos/"
+  },
+  {
+    "id": "siembra-y-cultivo",
+    "label": "Siembra y Cultivo",
+    "legacyUrl": "/tag/siembra-y-cultivo/"
+  },
+  {
+    "id": "skyrim",
+    "label": "Skyrim",
+    "legacyUrl": "/tag/skyrim/"
+  },
+  {
+    "id": "sony-interactive-entertainment",
+    "label": "Sony Interactive Entertainment",
+    "legacyUrl": "/tag/sony-interactive-entertainment/"
+  },
+  {
+    "id": "spa-y-cosmetologia",
+    "label": "Spa y Cosmetología",
+    "legacyUrl": "/tag/spa-y-cosmetologia/"
+  },
+  {
+    "id": "steam",
+    "label": "Steam",
+    "legacyUrl": "/tag/steam/"
+  },
+  {
+    "id": "streaming",
+    "label": "Streaming",
+    "legacyUrl": "/tag/streaming/"
+  },
+  {
+    "id": "sucesos-y-sentires-de-la-vida",
+    "label": "Sucesos y Sentires de la Vida",
+    "legacyUrl": "/tag/sucesos-y-sentires-de-la-vida/"
+  },
+  {
+    "id": "tecnologia",
+    "label": "Tecnología",
+    "legacyUrl": "/tag/tecnologia/"
+  },
+  {
+    "id": "tecnologia-alternativa",
+    "label": "Tecnología Alternativa",
+    "legacyUrl": "/tag/tecnologia-alternativa/"
+  },
+  {
+    "id": "teologia",
+    "label": "Teología",
+    "legacyUrl": "/tag/teologia/"
+  },
+  {
+    "id": "terapias-alternativas",
+    "label": "Terapias Alternativas",
+    "legacyUrl": "/tag/terapias-alternativas/"
+  },
+  {
+    "id": "terror-y-suspenso",
+    "label": "Terror y Suspenso",
+    "legacyUrl": "/tag/terror-y-suspenso/"
+  },
+  {
+    "id": "the-elder-scrolls",
+    "label": "The elder Scrolls",
+    "legacyUrl": "/tag/the-elder-scrolls/"
+  },
+  {
+    "id": "tolkien",
+    "label": "Tolkien",
+    "legacyUrl": "/tag/tolkien/"
+  },
+  {
+    "id": "top-10",
+    "label": "Top 10",
+    "legacyUrl": "/tag/top-10/"
+  },
+  {
+    "id": "traducciones",
+    "label": "Traducciones",
+    "legacyUrl": "/tag/traducciones/"
+  },
+  {
+    "id": "trendy",
+    "label": "Trendy",
+    "legacyUrl": "/tag/trendy/"
+  },
+  {
+    "id": "trilogia-aika",
+    "label": "Trilogía Aika",
+    "legacyUrl": "/tag/trilogia-aika/"
+  },
+  {
+    "id": "turismo",
+    "label": "Turismo",
+    "legacyUrl": "/tag/turismo/"
+  },
+  {
+    "id": "uma-thurman",
+    "label": "Uma Thurman",
+    "legacyUrl": "/tag/uma-thurman/"
+  },
+  {
+    "id": "venezuela",
+    "label": "Venezuela",
+    "legacyUrl": "/tag/venezuela/"
+  },
+  {
+    "id": "verbos",
+    "label": "Verbos",
+    "legacyUrl": "/tag/verbos/"
+  },
+  {
+    "id": "videojuegos",
+    "label": "Videojuegos",
+    "legacyUrl": "/tag/videojuegos/"
+  },
+  {
+    "id": "wiccanismo",
+    "label": "Wiccanismo",
+    "legacyUrl": "/tag/wiccanismo/"
+  },
+  {
+    "id": "will-smith",
+    "label": "Will Smith",
+    "legacyUrl": "/tag/will-smith/"
+  }
+]

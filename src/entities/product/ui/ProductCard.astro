@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../model/queries.ts';
+import { productCategoryLabels } from '../model/schema.ts';
+import AvailabilityBadge from './AvailabilityBadge.astro';
+import PriceTag from './PriceTag.astro';
+
+interface Props {
+  product: Product;
+  headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
+}
+const { product, headingLevel = 'h3', priority = false } = Astro.props;
+const { data } = product;
+const Heading = headingLevel;
+const image = data.images[0];
+const soldOut = data.availability === 'agotado';
+const tint: Record<string, string> = {
+  pokemon: 'from-butter-bg to-sakura-soft',
+  maquillaje: 'from-sakura-soft to-lilac-soft',
+  cosplay: 'from-lilac-soft to-pre-bg',
+  pelucas: 'from-stock-bg to-lilac-soft',
+  prints: 'from-pre-bg to-sakura-soft',
+};
+---
+
+<article
+  class="group/card spotlight card @container relative flex h-full flex-col rounded-[1.4rem] p-1.5 @[13rem]:rounded-3xl @[13rem]:p-2.5 transition duration-300 ease-(--ease-soft) hover:-translate-y-1 hover:shadow-lift has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-orchid"
+  data-spotlight
+  data-filter-item
+  data-category={data.category}
+  data-availability={data.availability}
+>
+  <!-- kitty ears peek out on hover -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-2 left-8 -z-10 size-7 origin-bottom rotate-[-18deg] scale-y-0 rounded-tl-lg bg-surface ring-1 ring-line transition-transform duration-300 ease-(--ease-spring) [clip-path:polygon(0_0,100%_100%,0_100%)] group-hover/card:scale-y-100"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-2 right-8 -z-10 size-7 origin-bottom rotate-[18deg] scale-y-0 rounded-tr-lg bg-surface ring-1 ring-line transition-transform duration-300 ease-(--ease-spring) [clip-path:polygon(100%_0,100%_100%,0_100%)] group-hover/card:scale-y-100"
+  ></span>
+
+  <div
+    class:list={[
+      'relative aspect-square overflow-hidden rounded-[1.05rem] bg-linear-to-br @[13rem]:rounded-2xl',
+      tint[data.category] ?? 'from-mist to-blush',
+    ]}
+  >
+    {image && (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={640}
+        height={640}
+        widths={[320, 480, 640]}
+        sizes="(min-width: 80rem) 18rem, (min-width: 48rem) 30vw, (min-width: 30rem) 45vw, 92vw"
+        fit="cover"
+        priority={priority}
+        data-vt={`product-${product.id}`}
+        class:list={[
+          'size-full object-cover transition duration-500 ease-(--ease-soft) group-hover/card:scale-[1.04]',
+          soldOut && 'opacity-70 grayscale-[35%]',
+        ]}
+      />
+    )}
+    <div class="absolute top-2 left-2 flex flex-wrap gap-1 @[13rem]:top-3 @[13rem]:left-3 @[13rem]:gap-1.5">
+      <AvailabilityBadge availability={data.availability} />
+      {data.badge && (
+        <span class="rounded-full bg-ink px-2.5 py-1 text-xs font-extrabold text-white">
+          {data.badge}
+        </span>
+      )}
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-1 px-1 pt-3 pb-1 @[13rem]:px-2 @[13rem]:pt-4 @[13rem]:pb-2">
+    <p class="text-[0.68rem] font-bold tracking-wide text-muted uppercase @[13rem]:text-xs">
+      {productCategoryLabels[data.category]}
+    </p>
+    <Heading class="font-sans text-sm leading-snug font-bold tracking-normal @[13rem]:text-base @[17rem]:text-lg">
+      <a
+        href={`/tienda/${product.id}/`}
+        class="text-ink no-underline after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:text-ink focus-visible:outline-none"
+      >
+        {data.title}
+      </a>
+    </Heading>
+    <div class="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-1 pt-3">
+      <PriceTag price={data.price} muted={soldOut} />
+      {data.leadTime &&
+        (data.availability === 'por-encargo' || data.availability === 'preventa') && (
+          <p class="text-xs font-semibold text-muted">⏳ {data.leadTime}</p>
+        )}
+    </div>
+  </div>
+</article>

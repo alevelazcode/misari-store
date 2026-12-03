@@ -1,0 +1,124 @@
+---
+import '@/app/styles/global.css';
+import { Font } from 'astro:assets';
+import { DEPLOY_ENV } from 'astro:env/server';
+import { siteConfig } from '@/app/config/site.ts';
+import { fixturesEnabled } from '@/shared/lib/content/runtime.ts';
+import SiteHeader from '@/widgets/site-header/SiteHeader.astro';
+import SiteFooter from '@/widgets/site-footer/SiteFooter.astro';
+import JsonLd from '@/shared/ui/JsonLd.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Absolute or root-relative OG image. Defaults to the owner-approved card. */
+  ogImage?: string | undefined;
+  ogImageAlt?: string | undefined;
+  type?: 'website' | 'article' | 'product' | undefined;
+  noindex?: boolean | undefined;
+  jsonLd?: Record<string, unknown>[] | undefined;
+  article?:
+    | { publishedAt: Date; updatedAt?: Date | undefined; section?: string[]; tags?: string[] }
+    | undefined;
+}
+
+const {
+  title,
+  description,
+  ogImage = siteConfig.defaultOgImage,
+  ogImageAlt = 'Misari Gami — cosplay, videos y letras',
+  type = 'website',
+  noindex = false,
+  jsonLd = [],
+  article,
+} = Astro.props;
+
+const fullTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+const robots =
+  noindex || DEPLOY_ENV !== 'production'
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large';
+---
+
+<!doctype html>
+<html lang={siteConfig.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#fdf8fc" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Blog de Misari Gami"
+      href="/blog/rss.xml"
+    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Font cssVariable="--font-nunito" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-fraunces" preload={[{ style: 'normal' }]} />
+
+    <meta property="og:type" content={type === 'product' ? 'product' : type} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content={siteConfig.ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.publishedAt.toISOString()} />
+        {article.updatedAt && (
+          <meta property="article:modified_time" content={article.updatedAt.toISOString()} />
+        )}
+        {article.section?.map((s) => (
+          <meta property="article:section" content={s} />
+        ))}
+        {article.tags?.map((t) => (
+          <meta property="article:tag" content={t} />
+        ))}
+      </>
+    )}
+    {jsonLd.map((data) => (
+      <JsonLd data={data} />
+    ))}
+    <slot name="head" />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-ink px-5 py-3 font-bold text-white no-underline transition focus:translate-y-0 focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+    {fixturesEnabled && (
+      <p class="bg-butter-bg px-4 py-1.5 text-center text-xs font-bold text-butter-ink" role="note">
+        Vista de desarrollo: se muestran datos de ejemplo (SHOW_FIXTURES=true). No publicar así.
+      </p>
+    )}
+    <SiteHeader />
+    <main id="contenido" tabindex="-1" class="focus:outline-none">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<script>
+  import '@/shared/lib/dom/spotlight.ts';
+</script>

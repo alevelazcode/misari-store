@@ -1,0 +1,97 @@
+---
+/**
+ * "Misari Kitty" — original mascot drawn for this site (round face, crescent
+ * moon on the forehead, closed happy eyes, blush, sparkle). Not based on any
+ * existing character. Decorative unless `label` is given.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+  mood?: 'happy' | 'wink' | 'sleepy';
+  label?: string;
+}
+const { size = 120, class: className, mood = 'happy', label } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 120 120"
+  width={size}
+  height={size}
+  class={className}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <defs>
+    <radialGradient id="kitty-face" cx="45%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#ffffff"></stop>
+      <stop offset="1" stop-color="#f3eaff"></stop>
+    </radialGradient>
+    <linearGradient id="kitty-ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd3e6"></stop>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+    </linearGradient>
+  </defs>
+  <!-- ears -->
+  <path
+    d="M22 52 L26 14 Q28 9 33 12 L55 30 Z"
+    fill="url(#kitty-face)"
+    stroke="#d9c6f2"
+    stroke-width="2"
+    stroke-linejoin="round"
+  ></path>
+  <path
+    d="M98 52 L94 14 Q92 9 87 12 L65 30 Z"
+    fill="url(#kitty-face)"
+    stroke="#d9c6f2"
+    stroke-width="2"
+    stroke-linejoin="round"
+  ></path>
+  <path d="M29 40 L31 20 L46 31 Z" fill="url(#kitty-ear)"></path>
+  <path d="M91 40 L89 20 L74 31 Z" fill="url(#kitty-ear)"></path>
+  <!-- face -->
+  <ellipse
+    cx="60"
+    cy="66"
+    rx="44"
+    ry="38"
+    fill="url(#kitty-face)"
+    stroke="#d9c6f2"
+    stroke-width="2"
+  ></ellipse>
+  <!-- crescent moon -->
+  <path d="M63 34a8 8 0 1 0 5 11 6.5 6.5 0 1 1-5-11z" fill="#c2306f" opacity=".85"></path>
+  <!-- eyes -->
+  {mood === 'sleepy' ? (
+    <g stroke="#231a2e" stroke-width="2.6" stroke-linecap="round" fill="none">
+      <path d="M38 66h11" />
+      <path d="M71 66h11" />
+    </g>
+  ) : (
+    <g stroke="#231a2e" stroke-width="2.6" stroke-linecap="round" fill="none">
+      <path d="M37 68q6-7 12 0" />
+      {mood === 'wink' ? <path d="M71 66h11" /> : <path d="M71 68q6-7 12 0" />}
+    </g>
+  )}
+  <!-- blush -->
+  <ellipse cx="34" cy="78" rx="7" ry="4" fill="#ffb3d1" opacity=".7"></ellipse>
+  <ellipse cx="86" cy="78" rx="7" ry="4" fill="#ffb3d1" opacity=".7"></ellipse>
+  <!-- mouth -->
+  <path
+    d="M54 78q3 3 6 0q3 3 6 0"
+    stroke="#231a2e"
+    stroke-width="2.2"
+    fill="none"
+    stroke-linecap="round"
+  ></path>
+  <!-- whiskers -->
+  <g stroke="#bda9db" stroke-width="1.6" stroke-linecap="round">
+    <path d="M14 70l14 2"></path>
+    <path d="M15 80l13-2"></path>
+    <path d="M106 70l-14 2"></path>
+    <path d="M105 80l-13-2"></path>
+  </g>
+  <!-- sparkle -->
+  <path d="M104 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#7b4bd6"></path>
+</svg>

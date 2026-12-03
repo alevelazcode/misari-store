@@ -1,0 +1,206 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/shared/ui/Breadcrumbs.astro';
+import Ornament from '@/shared/ui/Ornament.astro';
+import AuroraBackdrop from '@/shared/ui/AuroraBackdrop.astro';
+import Lightbox from '@/features/lightbox/ui/Lightbox.astro';
+import ProjectCard from '@/entities/cosplay-project/ui/ProjectCard.astro';
+import VideoCard from '@/entities/video/ui/VideoCard.astro';
+import {
+  getVisibleProjects,
+  type CosplayProject,
+} from '@/entities/cosplay-project/model/queries.ts';
+import { projectTypeLabels } from '@/entities/cosplay-project/model/schema.ts';
+import { getVisibleVideos } from '@/entities/video/model/queries.ts';
+import { formatCalendarDate } from '@/shared/lib/format/format.ts';
+import { parseHttpsUrl } from '@/shared/lib/url/safe-url.ts';
+
+export const getStaticPaths = (async () => {
+  const projects = await getVisibleProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project, all: projects },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: CosplayProject;
+  all: CosplayProject[];
+}
+const { project, all } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const images = [data.cover, ...data.gallery];
+const fullSizes = await Promise.all(
+  images.map((img) => getImage({ src: img.src, width: 1600, format: 'webp' })),
+);
+const related = all
+  .filter((p) => p.id !== project.id)
+  .map((p) => ({
+    p,
+    score:
+      (p.data.franchise && p.data.franchise === data.franchise ? 2 : 0) +
+      (p.data.type === data.type ? 1 : 0),
+  }))
+  .sort((a, b) => b.score - a.score || b.p.data.date.getTime() - a.p.data.date.getTime())
+  .slice(0, 3)
+  .map((x) => x.p);
+const videos = (await getVisibleVideos()).filter((v) => data.relatedVideos.includes(v.id));
+const ogImage = (
+  await getImage({ src: data.cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })
+).src;
+const crumbs = [
+  { label: 'Portfolio', href: '/portfolio/' },
+  { label: data.title, href: `/portfolio/${project.id}/` },
+];
+---
+
+<BaseLayout
+  title={data.seo?.title ?? `${data.title} — Cosplay`}
+  description={data.seo?.description ?? data.summary}
+  ogImage={ogImage}
+  ogImageAlt={data.cover.alt}
+  noindex={data.seo?.noindex}
+>
+  <article class="relative isolate pt-4 pb-20">
+    <AuroraBackdrop intensity="soft" />
+    <div class="container-page">
+      <Breadcrumbs items={crumbs} />
+      <header class="mt-8 mb-10 max-w-3xl">
+        <p class="eyebrow enter">✦ {projectTypeLabels[data.type]}</p>
+        <h1 class="enter enter-2 mt-3 text-5xl sm:text-6xl">{data.title}</h1>
+        <dl class="enter enter-3 mt-6 flex flex-wrap gap-3">
+          {[
+            ['Personaje', data.character],
+            ['Franquicia', data.franchise],
+          ]
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <div class="rounded-2xl border border-line bg-surface/80 px-4 py-2">
+                <dt class="text-xs font-extrabold tracking-wider text-muted uppercase">{k}</dt>
+                <dd class="font-semibold">{v}</dd>
+              </div>
+            ))}
+          <div class="rounded-2xl border border-line bg-surface/80 px-4 py-2">
+            <dt class="text-xs font-extrabold tracking-wider text-muted uppercase">Fecha</dt>
+            <dd class="font-semibold">
+              <time datetime={data.date.toISOString()}>{formatCalendarDate(data.date)}</time>
+            </dd>
+          </div>
+        </dl>
+        <p class="lede enter enter-4 mt-6">{data.summary}</p>
+      </header>
+
+      <section aria-label="Galería">
+        <ul role="list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {images.map((img, i) => (
+            <li class:list={[i === 0 && 'sm:col-span-2 lg:row-span-2']}>
+              <figure>
+                <a
+                  class="group block overflow-hidden rounded-3xl bg-mist ring-1 ring-line"
+                  href={fullSizes[i]?.src}
+                  data-lightbox-item
+                  data-alt={img.alt}
+                  data-caption={[img.caption, img.credit].filter(Boolean).join(' · ')}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    widths={i === 0 ? [480, 800, 1200] : [360, 600, 900]}
+                    sizes={
+                      i === 0
+                        ? '(min-width: 64rem) 60vw, 92vw'
+                        : '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw'
+                    }
+                    priority={i === 0}
+                    class="size-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-[1.02]"
+                  />
+                  <span class="sr-only">
+                    (ampliar imagen {i + 1} de {images.length})
+                  </span>
+                </a>
+                {(img.caption || img.credit) && (
+                  <figcaption class="mt-2 text-sm text-muted">
+                    {img.caption}
+                    {img.caption && img.credit && ' · '}
+                    {img.credit && <span class="italic">{img.credit}</span>}
+                  </figcaption>
+                )}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div class="prose-soft">
+          <Content />
+        </div>
+        {data.credits.length > 0 && (
+          <aside class="card p-6" aria-labelledby="credits-title">
+            <h2 id="credits-title" class="text-2xl">
+              Créditos
+            </h2>
+            <dl class="mt-4 grid gap-3">
+              {data.credits.map((c) => {
+                const href = parseHttpsUrl(c.url)?.href;
+                return (
+                  <div>
+                    <dt class="text-xs font-extrabold tracking-wider text-muted uppercase">
+                      {c.role}
+                    </dt>
+                    <dd class="font-semibold">
+                      {href ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {c.name}
+                          <span class="sr-only">(se abre en una pestaña nueva)</span>
+                        </a>
+                      ) : (
+                        c.name
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </aside>
+        )}
+      </div>
+
+      {videos.length > 0 && (
+        <section class="mt-20" aria-labelledby="videos-title">
+          <h2 id="videos-title" class="mb-6 text-4xl">
+            En video
+          </h2>
+          <ul role="list" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {videos.map((video) => (
+              <li>
+                <VideoCard video={video} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section class="mt-20" aria-labelledby="related-title">
+          <Ornament />
+          <h2 id="related-title" class="mt-4 mb-10 text-center text-4xl">
+            Más del portfolio
+          </h2>
+          <ul role="list" class="grid gap-10 md:grid-cols-3">
+            {related.map((p) => (
+              <li>
+                <ProjectCard project={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+  <Lightbox />
+</BaseLayout>

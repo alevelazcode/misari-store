@@ -1,0 +1,448 @@
+@import 'tailwindcss';
+
+/*
+ * Misari design system — "soft magic".
+ * Raycast/Apple-grade precision (hairline borders, glass, tight display type,
+ * generous radius) with a kawaii, mystical, ethereal palette.
+ * Every text/background pair listed in docs/architecture.md#design-tokens is ≥ 4.5:1.
+ */
+
+@custom-variant hocus (&:hover, &:focus-visible);
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #fdf8fc;
+  --color-surface: #ffffff;
+  --color-mist: #f5effd; /* lavender mist */
+  --color-blush: #fdeef5; /* sakura mist */
+  --color-night: #1b1326;
+  --color-night-2: #2a1f3a;
+
+  /* Text */
+  --color-ink: #231a2e; /* 15.9:1 on canvas */
+  --color-muted: #625a6e; /* 6.24:1 on canvas, 5.81 on mist */
+  --color-night-ink: #f5f0ff;
+  --color-night-muted: #cbbfe0;
+
+  /* Brand */
+  --color-orchid: #6a3cc0; /* 6.62:1 on canvas, white on it 6.95 */
+  --color-orchid-deep: #5a2fae;
+  --color-orchid-glow: #7b4bd6; /* 5.24:1 — gradient stop */
+  --color-sakura: #c2306f; /* 5.07:1, white on it 5.32 */
+  --color-sakura-soft: #ffe4ef;
+  --color-lilac-soft: #efe6ff;
+  --color-moon: #e9d5ff;
+
+  /* Availability badges (text on tint ≥ 5.3:1) */
+  --color-stock-ink: #1f6b55;
+  --color-stock-bg: #dcf5ec;
+  --color-order-ink: #5e35a8;
+  --color-order-bg: #efe6ff;
+  --color-pre-ink: #1f5a99;
+  --color-pre-bg: #e1efff;
+  --color-out-ink: #5f5868;
+  --color-out-bg: #eeeaf2;
+  --color-butter-ink: #8a5a00;
+  --color-butter-bg: #fff3d1;
+
+  /* Lines */
+  --color-line: #ece3f3; /* decorative hairline */
+  --color-line-strong: #8b7a9c; /* form controls, 3.73:1 */
+  --color-danger: #b3261e;
+
+  --font-display: var(--font-fraunces), ui-rounded, Georgia, serif;
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(35 26 46 / 0.04), 0 8px 24px -12px rgb(106 60 192 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(35 26 46 / 0.04), 0 24px 48px -20px rgb(106 60 192 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.6) inset, 0 20px 60px -20px rgb(194 48 111 / 0.35);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-float: float 7s var(--ease-soft) infinite alternate;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-shine: shine 1.1s var(--ease-soft);
+  --animate-spin-slow: spin 14s linear infinite;
+}
+
+/* Animatable custom properties (modern CSS). */
+@property --glow-x {
+  syntax: '<percentage>';
+  initial-value: 50%;
+  inherits: false;
+}
+@property --glow-y {
+  syntax: '<percentage>';
+  initial-value: 50%;
+  inherits: false;
+}
+
+:root {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+  --gutter: clamp(1rem, 0.5rem + 2.2vw, 2rem);
+  --section: clamp(2.75rem, 1.75rem + 3vw, 4.75rem);
+}
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-soft);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    line-height: 1.65;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    text-rendering: optimizeLegibility;
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    font-variation-settings: 'SOFT' 100;
+    overflow-wrap: break-word;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a {
+    @apply text-orchid underline-offset-4;
+    text-decoration-thickness: 1px;
+  }
+  a:hover {
+    @apply text-sakura;
+  }
+  :focus-visible {
+    @apply rounded-md outline-3 outline-offset-3 outline-orchid;
+  }
+  ::selection {
+    @apply bg-sakura-soft text-ink;
+  }
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+  img {
+    height: auto;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  /* Animated <details> (progressive: interpolate-size + ::details-content). */
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 320ms var(--ease-soft),
+      content-visibility 320ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ---------- Reusable utilities (used as Tailwind classes) ---------- */
+
+@utility container-page {
+  width: min(100% - 2 * var(--gutter), 78rem);
+  margin-inline: auto;
+}
+@utility container-narrow {
+  width: min(100% - 2 * var(--gutter), 46rem);
+  margin-inline: auto;
+}
+@utility section-y {
+  padding-block: var(--section);
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.16em] text-sakura uppercase;
+}
+
+/* Brand gradient text — both stops ≥ 5:1 on canvas. */
+@utility text-magic {
+  background: linear-gradient(100deg, var(--color-orchid-glow) 10%, var(--color-sakura) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted glass, used sparingly (nav, floating chips). */
+@utility glass {
+  background: color-mix(in oklab, var(--color-surface) 72%, transparent);
+  backdrop-filter: saturate(1.6) blur(18px);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  border: 1px solid color-mix(in oklab, var(--color-surface) 60%, var(--color-line));
+}
+
+@utility card {
+  @apply relative rounded-3xl border border-line bg-surface shadow-soft;
+}
+
+/* Pointer-following glow; --glow-x/y are set by spotlight.ts via CSSOM (CSP-safe). */
+@utility spotlight {
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--glow-x) var(--glow-y),
+      color-mix(in oklab, var(--color-moon) 70%, transparent),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 300ms var(--ease-soft);
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Rotating gradient border. The conic layer rotates with `transform` (GPU-composited);
+   animating a custom property instead would repaint every frame. */
+@utility border-magic {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-surface);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    background: conic-gradient(
+      var(--color-moon),
+      var(--color-sakura-soft),
+      var(--color-orchid-glow),
+      var(--color-sakura),
+      var(--color-moon)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      animation: spin 10s linear infinite;
+    }
+  }
+}
+
+@utility btn {
+  @apply relative inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-sm font-extrabold tracking-wide no-underline transition duration-200 ease-(--ease-soft) select-none active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply bg-orchid text-white shadow-[0_8px_24px_-10px_rgb(106_60_192/0.8)] hover:bg-orchid-deep hover:text-white;
+  /* Shine sweep on hover */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover::after {
+      animation: var(--animate-shine);
+    }
+  }
+}
+@utility btn-sakura {
+  @apply bg-sakura text-white shadow-[0_8px_24px_-10px_rgb(194_48_111/0.8)] hover:bg-[#a8285f] hover:text-white;
+}
+@utility btn-ghost {
+  @apply border border-line-strong/60 bg-surface/70 text-ink backdrop-blur hover:border-orchid hover:bg-surface hover:text-orchid;
+}
+@utility btn-night {
+  @apply border border-night-muted/50 bg-white/5 text-night-ink hover:bg-white/10 hover:text-night-ink;
+}
+
+@utility chip {
+  @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-bold text-ink no-underline transition duration-200 hover:border-orchid/40 hover:bg-lilac-soft hover:text-ink;
+}
+
+/* Scroll-driven reveal; static (fully visible) where unsupported or reduced motion. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@utility prose-soft {
+  @apply max-w-[68ch] text-[1.0625rem] leading-[1.85];
+  & > * + * {
+    margin-top: 1.1em;
+  }
+  & h2 {
+    @apply mt-10 text-3xl;
+  }
+  & h3 {
+    @apply mt-8 text-2xl;
+  }
+  & ul {
+    @apply list-disc pl-6;
+  }
+  & ol {
+    @apply list-decimal pl-6;
+  }
+  & li::marker {
+    color: var(--color-sakura);
+  }
+  & blockquote {
+    @apply border-l-2 border-sakura pl-5 font-display text-xl text-ink italic;
+  }
+  & hr {
+    @apply my-10 h-px border-0 bg-linear-to-r from-transparent via-sakura/40 to-transparent;
+  }
+  & a {
+    overflow-wrap: anywhere;
+  }
+  & strong {
+    font-weight: 800;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(0.96);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Entrance for above-the-fold content (no JS). */
+.enter {
+  animation: fade-up 700ms var(--ease-soft) both;
+}
+.enter-2 {
+  animation-delay: 90ms;
+}
+.enter-3 {
+  animation-delay: 180ms;
+}
+.enter-4 {
+  animation-delay: 270ms;
+}
+
+/* Cross-document morph from product card → product page (progressive, typed attr()). */
+@supports (view-transition-name: attr(data-vt type(<custom-ident>))) {
+  [data-vt] {
+    view-transition-name: attr(data-vt type(<custom-ident>));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility lede {
+  @apply max-w-[60ch] text-lg leading-relaxed text-muted sm:text-xl;
+}
+@utility text-link {
+  @apply inline-flex min-h-11 items-center gap-1.5 font-extrabold no-underline hover:underline;
+}
+@utility notice {
+  @apply rounded-2xl border border-butter-ink/20 bg-butter-bg px-4 py-3 text-sm text-ink;
+}

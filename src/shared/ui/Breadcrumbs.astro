@@ -1,0 +1,40 @@
+---
+import JsonLd from './JsonLd.astro';
+import { breadcrumbJsonLd } from '@/shared/lib/seo/jsonld.ts';
+
+interface Props {
+  items: { label: string; href: string }[];
+}
+const { items } = Astro.props;
+const all = [{ label: 'Inicio', href: '/' }, ...items];
+---
+
+<nav aria-label="Ruta de navegación">
+  <ol class="flex flex-wrap items-center gap-x-1 text-sm text-muted">
+    {all.map((item, i) => (
+      <li class="flex min-w-0 items-center gap-1">
+        {i > 0 && (
+          <span aria-hidden="true" class="text-line-strong">
+            ›
+          </span>
+        )}
+        {i < all.length - 1 ? (
+          <a
+            href={item.href}
+            class="inline-flex min-h-11 items-center px-1 text-muted no-underline hover:text-orchid"
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span
+            aria-current="page"
+            class="inline-block max-w-[28ch] truncate px-1 py-3 font-semibold text-ink"
+          >
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<JsonLd data={breadcrumbJsonLd(all, Astro.site)} />

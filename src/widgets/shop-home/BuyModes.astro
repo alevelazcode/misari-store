@@ -1,0 +1,70 @@
+---
+import { shopSegments, type ShopSegmentId } from '@/entities/product/model/availability.ts';
+interface Props {
+  counts: Record<ShopSegmentId, number>;
+}
+const { counts } = Astro.props;
+const tiles = shopSegments.filter((s) => s.id !== 'todo');
+const style: Record<string, { bg: string; icon: string; ink: string }> = {
+  disponible: { bg: 'from-stock-bg/80 to-surface', icon: '✨', ink: 'text-stock-ink' },
+  preventa: { bg: 'from-pre-bg/80 to-surface', icon: '🌙', ink: 'text-pre-ink' },
+  'por-encargo': { bg: 'from-order-bg/80 to-surface', icon: '🎀', ink: 'text-order-ink' },
+};
+---
+
+<section class="container-page pb-6" aria-labelledby="modes-title">
+  <h2 id="modes-title" class="sr-only">
+    Cómo quieres comprar
+  </h2>
+  <ul class="grid gap-3 sm:gap-4 md:grid-cols-3" role="list">
+    {tiles.map((t) => {
+      const s = style[t.id]!;
+      const n = counts[t.id];
+      return (
+        <li class="reveal">
+          <a
+            href={t.path}
+            data-spotlight
+            class:list={[
+              'spotlight group card grid h-full grid-cols-[auto_1fr_auto] items-center gap-x-4 bg-linear-to-br p-4 text-ink no-underline transition duration-300 hover:-translate-y-1 hover:text-ink hover:shadow-lift sm:flex sm:flex-col sm:items-stretch sm:p-6',
+              s.bg,
+            ]}
+          >
+            <span
+              aria-hidden="true"
+              class="text-2xl transition-transform duration-300 ease-(--ease-spring) group-hover:scale-125 group-hover:-rotate-12 sm:text-3xl"
+            >
+              {s.icon}
+            </span>
+            <span class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-4">
+              <span class="font-display text-xl sm:text-2xl">{t.title}</span>
+              <span
+                class:list={[
+                  'shrink-0 rounded-full bg-surface px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap',
+                  s.ink,
+                ]}
+              >
+                {n > 0 ? `${n} ${n === 1 ? 'producto' : 'productos'}` : 'Pronto'}
+              </span>
+            </span>
+            <span aria-hidden="true" class="text-lg text-orchid sm:hidden">
+              →
+            </span>
+            <span class="mt-2 hidden text-sm leading-relaxed text-muted sm:block">
+              {t.description}
+            </span>
+            <span class="mt-5 hidden text-sm font-extrabold text-orchid sm:block">
+              Ver {t.label.toLowerCase()}
+              <span
+                aria-hidden="true"
+                class="inline-block transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>

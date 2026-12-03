@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import EmptyState from '@/shared/ui/EmptyState.astro';
+---
+
+<BaseLayout title="Mensaje enviado" description="Gracias por tu mensaje." noindex>
+  <section class="container-narrow py-20">
+    <h1 class="sr-only">Mensaje enviado</h1>
+    <EmptyState
+      title="¡Gracias por escribirme!"
+      message="Recibí tu mensaje y te responderé lo antes posible."
+      mood="happy"
+    >
+      <a class="btn btn-primary" href="/tienda/">
+        Volver a la tienda
+      </a>
+      <a class="btn btn-ghost" href="/">
+        Inicio
+      </a>
+    </EmptyState>
+  </section>
+</BaseLayout>

@@ -1,0 +1,131 @@
+---
+/**
+ * Accessible click-to-load facade for third-party media. Nothing from the
+ * provider is requested (no iframe, script, image or cookie) until the
+ * visitor presses the button. A direct link is always available as fallback.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import {
+  providerNotice,
+  tikTokEmbedUrl,
+  youTubeEmbedUrl,
+  type EmbedProvider,
+} from '../model/embeds.ts';
+import Icon from '@/shared/ui/Icon.astro';
+
+interface Props {
+  provider: EmbedProvider;
+  /** YouTube/TikTok ID, or Instagram permalink */
+  mediaId: string;
+  title: string;
+  directUrl: string;
+  poster?: ImageMetadata | undefined;
+  aspect?: 'portrait' | 'landscape' | 'square';
+  sizes?: string;
+  priority?: boolean;
+  tone?: 'light' | 'night';
+  /** id of a notice rendered once for a whole list; omits the per-item notice. */
+  sharedNoticeId?: string | undefined;
+}
+const {
+  provider,
+  mediaId,
+  title,
+  directUrl,
+  poster,
+  aspect = 'landscape',
+  sizes = '(min-width: 60rem) 25vw, (min-width: 40rem) 45vw, 90vw',
+  priority = false,
+  tone = 'light',
+  sharedNoticeId,
+} = Astro.props;
+
+const embedSrc =
+  provider === 'youtube'
+    ? youTubeEmbedUrl(mediaId)
+    : provider === 'tiktok'
+      ? tikTokEmbedUrl(mediaId)
+      : '';
+const providerName = { youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram' }[provider];
+const portrait = aspect === 'portrait';
+const noticeId = sharedNoticeId ?? `notice-${provider}-${mediaId.replace(/[^\w-]/g, '')}`;
+---
+
+<figure class="m-0 grid gap-3" data-media-facade>
+  <div
+    class="stage relative aspect-video overflow-hidden rounded-3xl bg-night ring-1 ring-white/10 data-[aspect=portrait]:aspect-[9/16] data-[aspect=square]:aspect-square"
+    data-aspect={aspect}
+    data-provider={provider}
+    data-embed-src={embedSrc || undefined}
+    data-permalink={provider === 'instagram' ? mediaId : undefined}
+    data-title={title}
+  >
+    {poster ? (
+      <Image
+        src={poster}
+        alt=""
+        width={portrait ? 405 : 640}
+        height={portrait ? 720 : 360}
+        widths={portrait ? [240, 320, 405] : [400, 640, 960]}
+        sizes={sizes}
+        fit="cover"
+        position="center"
+        priority={priority}
+        class="absolute inset-0 size-full object-cover transition duration-500 group-hover/facade:scale-[1.03]"
+      />
+    ) : (
+      <div class="absolute inset-0 bg-radial from-moon/40 to-night-2" aria-hidden="true" />
+    )}
+    <button
+      type="button"
+      aria-describedby={noticeId}
+      data-activate
+      class="group/play absolute inset-0 grid w-full cursor-pointer place-items-center bg-linear-to-t from-night/60 via-transparent to-transparent focus-visible:outline-3 focus-visible:-outline-offset-8 focus-visible:outline-moon"
+    >
+      <span class="grid size-16 place-items-center rounded-full bg-white/90 text-orchid shadow-lift backdrop-blur transition duration-300 ease-(--ease-spring) group-hover/play:scale-110">
+        <Icon name="play" size={26} />
+      </span>
+      <span class="sr-only">Reproducir: {title}</span>
+    </button>
+  </div>
+  <figcaption class="grid gap-1">
+    <span
+      class:list={[
+        'line-clamp-2 text-sm leading-snug font-bold [overflow-wrap:anywhere]',
+        tone === 'night' ? 'text-night-ink' : 'text-ink',
+      ]}
+    >
+      {title}
+    </span>
+    {!sharedNoticeId && (
+      <span
+        id={noticeId}
+        class:list={['text-xs', tone === 'night' ? 'text-night-muted' : 'text-muted']}
+      >
+        {providerNotice[provider]}
+      </span>
+    )}
+    <a
+      class:list={[
+        'inline-flex min-h-11 w-fit items-center gap-1 text-sm font-extrabold no-underline hover:underline',
+        tone === 'night' ? 'text-moon hover:text-night-ink' : 'text-orchid',
+      ]}
+      href={directUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ver en {providerName}
+      <Icon name="external" size={14} />
+      <span class="sr-only">(se abre en una pestaña nueva)</span>
+    </a>
+  </figcaption>
+</figure>
+
+<script>
+  import { activateFacade } from '../model/activate.ts';
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-activate]');
+    if (button) activateFacade(button);
+  });
+</script>

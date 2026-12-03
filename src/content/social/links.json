@@ -1,0 +1,68 @@
+[
+  {
+    "id": "instagram",
+    "platform": "instagram",
+    "label": "Instagram",
+    "handle": "@misari_gami",
+    "url": "https://www.instagram.com/misari_gami/",
+    "status": "verified",
+    "source": "Owner brief (2026-12-02)",
+    "order": 1
+  },
+  {
+    "id": "youtube",
+    "platform": "youtube",
+    "label": "YouTube",
+    "handle": "@MISARIGAMI",
+    "url": "https://www.youtube.com/@MISARIGAMI",
+    "status": "verified",
+    "source": "Owner brief; channel ID UC5S8yIekHF46FBDHK2f0MgQ verified 2026-12-02",
+    "order": 2
+  },
+  {
+    "id": "tiktok",
+    "platform": "tiktok",
+    "label": "TikTok",
+    "handle": "@misari_gami",
+    "url": "https://www.tiktok.com/@misari_gami",
+    "status": "discovered",
+    "source": "Listed on https://misarigami.com/contacto/ (retrieved 2026-12-02); awaiting owner confirmation",
+    "order": 3
+  },
+  {
+    "id": "twitch",
+    "platform": "twitch",
+    "label": "Twitch",
+    "url": "https://www.twitch.tv/misarigami",
+    "status": "discovered",
+    "source": "Listed on https://misarigami.com/contacto/ (retrieved 2026-12-02); awaiting owner confirmation",
+    "order": 4
+  },
+  {
+    "id": "x",
+    "platform": "x",
+    "label": "X (Twitter)",
+    "url": "https://twitter.com/MisariGami",
+    "status": "discovered",
+    "source": "Listed on https://misarigami.com/contacto/ (retrieved 2026-12-02); awaiting owner confirmation",
+    "order": 5
+  },
+  {
+    "id": "facebook",
+    "platform": "facebook",
+    "label": "Facebook",
+    "url": "https://www.facebook.com/misarigami",
+    "status": "discovered",
+    "source": "Listed on https://misarigami.com/contacto/ (retrieved 2026-12-02); awaiting owner confirmation",
+    "order": 6
+  },
+  {
+    "id": "pinterest",
+    "platform": "pinterest",
+    "label": "Pinterest",
+    "url": "https://www.pinterest.es/misari_gami/",
+    "status": "discovered",
+    "source": "Listed on https://misarigami.com/contacto/ (retrieved 2026-12-02); awaiting owner confirmation",
+    "order": 7
+  }
+]

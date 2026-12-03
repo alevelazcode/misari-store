@@ -1,0 +1,31 @@
+---
+import type { Post } from '../model/queries.ts';
+import { formatDate } from '@/shared/lib/format/format.ts';
+
+interface Props {
+  post: Post;
+  categoryLabel?: string | undefined;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, categoryLabel, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article
+  data-spotlight
+  class="spotlight group card flex h-full flex-col gap-3 p-6 transition duration-300 ease-(--ease-soft) hover:-translate-y-1 hover:shadow-lift has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-orchid"
+>
+  {categoryLabel && <p class="eyebrow text-[0.7rem]">{categoryLabel}</p>}
+  <Heading class="text-2xl leading-tight">
+    <a
+      href={`/blog/${post.id}/`}
+      class="text-ink no-underline after:absolute after:inset-0 after:rounded-3xl after:content-[''] group-hover:text-orchid focus-visible:outline-none"
+    >
+      {post.data.title}
+    </a>
+  </Heading>
+  <p class="line-clamp-3 text-sm leading-relaxed text-muted">{post.data.description}</p>
+  <p class="mt-auto pt-2 text-xs font-semibold text-muted">
+    <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+  </p>
+</article>

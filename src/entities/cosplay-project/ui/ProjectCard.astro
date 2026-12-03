@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import type { CosplayProject } from '../model/queries.ts';
+import { projectTypeLabels } from '../model/schema.ts';
+import { formatYear } from '@/shared/lib/format/format.ts';
+
+interface Props {
+  project: CosplayProject;
+  headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
+}
+const { project, headingLevel = 'h3', priority = false } = Astro.props;
+const { data } = project;
+const Heading = headingLevel;
+const year = formatYear(data.date);
+---
+
+<article
+  class="group relative grid gap-4 rounded-4xl has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-orchid"
+  data-filter-item
+  data-type={data.type}
+  data-franchise={data.franchise ?? ''}
+  data-year={year}
+>
+  <div class="overflow-hidden rounded-t-full rounded-b-4xl bg-mist p-1.5 ring-1 ring-line">
+    <Image
+      src={data.cover.src}
+      alt={data.cover.alt}
+      width={600}
+      height={750}
+      widths={[300, 450, 600, 900]}
+      sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw"
+      fit="cover"
+      priority={priority}
+      class="aspect-[4/5] w-full rounded-t-full rounded-b-[1.75rem] object-cover transition duration-700 ease-(--ease-soft) group-hover:scale-[1.03]"
+    />
+  </div>
+  <div class="px-2">
+    <p class="eyebrow text-[0.7rem]">
+      {projectTypeLabels[data.type]} · {year}
+    </p>
+    <Heading class="mt-1.5 text-2xl">
+      <a
+        href={`/portfolio/${project.id}/`}
+        class="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:text-orchid focus-visible:outline-none"
+      >
+        {data.title}
+      </a>
+    </Heading>
+    {(data.character || data.franchise) && (
+      <p class="mt-1 text-sm text-muted">
+        {[data.character, data.franchise].filter(Boolean).join(' — ')}
+      </p>
+    )}
+  </div>
+</article>

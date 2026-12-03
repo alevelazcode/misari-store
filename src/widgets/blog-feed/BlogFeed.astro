@@ -1,0 +1,130 @@
+---
+import ArticleCard from '@/entities/article/ui/ArticleCard.astro';
+import type { Post, TermSummary } from '@/entities/article/model/queries.ts';
+
+interface Props {
+  posts: Post[];
+  categoryLabels: Map<string, string>;
+  categories: TermSummary[];
+  tags: TermSummary[];
+  pagination?: { page: number; totalPages: number; base: string } | undefined;
+  activeCategory?: string | undefined;
+}
+const { posts, categoryLabels, categories, tags, pagination, activeCategory } = Astro.props;
+const pageHref = (n: number) =>
+  !pagination ? '' : n === 1 ? pagination.base : `${pagination.base}pagina/${n}/`;
+const topCategories = categories.slice(0, 8);
+const moreCategories = categories.slice(8);
+const chipClass =
+  'chip aria-[current=page]:border-orchid aria-[current=page]:bg-orchid aria-[current=page]:text-white';
+const summaryClass =
+  'flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-extrabold text-orchid [&::-webkit-details-marker]:hidden';
+---
+
+<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+  <div>
+    <ul class="feed grid gap-5 sm:grid-cols-2" role="list">
+      {posts.map((post) => (
+        <li class="reveal grid">
+          <ArticleCard
+            post={post}
+            headingLevel="h2"
+            categoryLabel={categoryLabels.get(post.data.categories[0] ?? '')}
+          />
+        </li>
+      ))}
+    </ul>
+    {pagination && pagination.totalPages > 1 && (
+      <nav
+        class="mt-12 flex flex-wrap items-center justify-between gap-4"
+        aria-label="Paginación del blog"
+      >
+        {pagination.page > 1 ? (
+          <a class="btn btn-ghost" href={pageHref(pagination.page - 1)} rel="prev">
+            ← Más recientes
+          </a>
+        ) : (
+          <span />
+        )}
+        <p class="text-sm font-semibold text-muted tabular-nums">
+          Página {pagination.page} de {pagination.totalPages}
+        </p>
+        {pagination.page < pagination.totalPages ? (
+          <a class="btn btn-ghost" href={pageHref(pagination.page + 1)} rel="next">
+            Anteriores →
+          </a>
+        ) : (
+          <span />
+        )}
+      </nav>
+    )}
+  </div>
+
+  <aside class="card p-6 lg:sticky lg:top-24" aria-label="Explorar el blog">
+    <nav aria-labelledby="cat-title">
+      <h2 id="cat-title" class="text-xl">
+        Categorías
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-2" role="list">
+        {topCategories.map((c) => (
+          <li>
+            <a
+              class={chipClass}
+              href={`/blog/categoria/${c.id}/`}
+              aria-current={c.id === activeCategory ? 'page' : undefined}
+            >
+              {c.label} <span class="text-xs font-normal">{c.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {moreCategories.length > 0 && (
+        <details class="group mt-3">
+          <summary class={summaryClass}>
+            <span aria-hidden="true" class="transition-transform group-open:rotate-90">
+              ›
+            </span>
+            Más categorías ({moreCategories.length})
+          </summary>
+          <ul class="mt-2 flex flex-wrap gap-2" role="list">
+            {moreCategories.map((c) => (
+              <li>
+                <a
+                  class={chipClass}
+                  href={`/blog/categoria/${c.id}/`}
+                  aria-current={c.id === activeCategory ? 'page' : undefined}
+                >
+                  {c.label} <span class="text-xs font-normal">{c.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </nav>
+    {tags.length > 0 && (
+      <details class="group mt-4 border-t border-line pt-4">
+        <summary class={summaryClass}>
+          <span aria-hidden="true" class="transition-transform group-open:rotate-90">
+            ›
+          </span>
+          Etiquetas frecuentes ({tags.length})
+        </summary>
+        <ul class="mt-2 flex flex-wrap gap-2" role="list">
+          {tags.map((t) => (
+            <li>
+              <a class="chip" href={`/blog/etiqueta/${t.id}/`}>
+                #{t.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+    <p class="mt-4 border-t border-line pt-3">
+      <a class="text-link text-sm" href="/blog/rss.xml">
+        Suscribirse por RSS
+      </a>
+    </p>
+  </aside>
+</div>

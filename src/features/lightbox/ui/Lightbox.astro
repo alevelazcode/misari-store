@@ -1,0 +1,114 @@
+---
+/**
+ * Gallery lightbox built on <dialog> (native focus trap, Esc to close,
+ * inert background). Gallery links point at the full image, so without
+ * JavaScript the browser simply opens the image.
+ */
+---
+
+<dialog class="lightbox" data-lightbox aria-label="Imagen ampliada">
+  <figure>
+    <img data-lightbox-img alt="" />
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <div class="controls">
+    <button type="button" class="btn btn-night" data-lightbox-prev>
+      ← Anterior
+    </button>
+    <p class="counter" aria-live="polite" data-lightbox-counter></p>
+    <button type="button" class="btn btn-night" data-lightbox-next>
+      Siguiente →
+    </button>
+    <button type="button" class="btn btn-night close" data-lightbox-close>
+      Cerrar
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-item]')];
+  if (dialog && links.length) {
+    const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    const counter = dialog.querySelector<HTMLElement>('[data-lightbox-counter]')!;
+    let index = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      const link = links[index]!;
+      img.src = link.href;
+      img.alt = link.dataset.alt ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      counter.textContent = `${index + 1} de ${links.length}`;
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        opener = link;
+        show(i);
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+    if (links.length < 2) {
+      dialog.querySelector<HTMLElement>('[data-lightbox-prev]')!.hidden = true;
+      dialog.querySelector<HTMLElement>('[data-lightbox-next]')!.hidden = true;
+    }
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: min(100vw - 1rem, 64rem);
+    max-height: calc(100dvh - 1rem);
+    padding: 1rem;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--color-night);
+    color: var(--color-night-ink);
+  }
+  .lightbox::backdrop {
+    background: rgb(29 21 39 / 0.85);
+  }
+  figure {
+    display: grid;
+    gap: 0.6rem;
+  }
+  img {
+    max-height: calc(100dvh - 11rem);
+    width: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  figcaption {
+    text-align: center;
+    color: var(--color-night-muted);
+    font-size: 0.875rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .counter {
+    min-width: 5rem;
+    text-align: center;
+    color: var(--color-night-muted);
+  }
+</style>

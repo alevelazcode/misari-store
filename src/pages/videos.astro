@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import VideoCard from '@/entities/video/ui/VideoCard.astro';
+import CollectionFilter from '@/features/collection-filter/ui/CollectionFilter.astro';
+import ProviderNotice from '@/features/media-consent/ui/ProviderNotice.astro';
+import MediaFacade from '@/features/media-consent/ui/MediaFacade.astro';
+import { getSocialPosts } from '@/entities/social/model/queries.ts';
+import { getVisibleVideos, posterFor } from '@/entities/video/model/queries.ts';
+import { videoCategories, videoCategoryLabels } from '@/entities/video/model/schema.ts';
+import { siteConfig } from '@/app/config/site.ts';
+import { videoObjectJsonLd } from '@/shared/lib/seo/jsonld.ts';
+import { instagramPermalink, tikTokVideoId } from '@/shared/lib/url/safe-url.ts';
+import { getImage } from 'astro:assets';
+
+const videos = await getVisibleVideos();
+const present = new Set(videos.map((v) => v.data.category));
+const facets = [
+  {
+    key: 'category',
+    label: 'Categoría',
+    options: videoCategories
+      .filter((c) => present.has(c))
+      .map((c) => ({ value: c, label: videoCategoryLabels[c] })),
+  },
+];
+const socialPosts = await getSocialPosts();
+const instagramPosts = socialPosts.flatMap((p) => {
+  const permalink = p.data.platform === 'instagram' ? instagramPermalink(p.data.url) : null;
+  return permalink ? [{ ...p.data, permalink }] : [];
+});
+const tiktokPosts = socialPosts.flatMap((p) => {
+  const id = p.data.platform === 'tiktok' ? tikTokVideoId(p.data.url) : null;
+  return id ? [{ ...p.data, tiktokId: id }] : [];
+});
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: await Promise.all(
+    videos.map(async (v, i) => {
+      const poster = posterFor(v);
+      const thumb = poster
+        ? (await getImage({ src: poster, width: 640, format: 'jpeg' })).src
+        : `/og-default.png`;
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: videoObjectJsonLd({
+          site: Astro.site,
+          id: v.data.id,
+          title: v.data.title,
+          publishedAt: v.data.publishedAt,
+          thumbnail: thumb,
+        }),
+      };
+    }),
+  ),
+};
+---
+
+<BaseLayout
+  title="Videos"
+  description="Videos de Misari Gami en YouTube: cosplay, unboxings, vlogs de eventos, espiritualidad y mascotas."
+  jsonLd={[itemList]}
+>
+  <PageHeader
+    eyebrow="Videos"
+    title="Videos"
+    lede="Una selección de mis videos de YouTube. Para cuidar tu privacidad, ningún reproductor se carga hasta que tocas «Reproducir»."
+    crumbs={[{ label: 'Videos', href: '/videos/' }]}
+  >
+    <a
+      class="btn btn-sakura mt-8"
+      href={siteConfig.youtube.handleUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ir al canal de YouTube
+      <span class="sr-only">(se abre en una pestaña nueva)</span>
+    </a>
+  </PageHeader>
+
+  <section class="container-page pb-16" aria-labelledby="yt-title">
+    <h2 id="yt-title" class="sr-only">
+      YouTube
+    </h2>
+    <CollectionFilter
+      targetId="video-list"
+      facets={facets}
+      noun={{ one: 'video', many: 'videos' }}
+    />
+    <ProviderNotice id="videos-yt-notice" provider="youtube" />
+    <ul
+      id="video-list"
+      class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4"
+      role="list"
+    >
+      {videos.map((video, i) => (
+        <li>
+          <VideoCard
+            video={video}
+            priority={i === 0}
+            sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 45vw"
+            sharedNoticeId="videos-yt-notice"
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {instagramPosts.length > 0 && (
+    <section class="container-page pb-16" aria-labelledby="ig-title">
+      <h2 id="ig-title" class="mb-6 text-4xl">
+        En Instagram
+      </h2>
+      <ul
+        class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4"
+        role="list"
+      >
+        {instagramPosts.map((post) => (
+          <li>
+            <MediaFacade
+              provider="instagram"
+              mediaId={post.permalink}
+              title={post.title}
+              directUrl={post.permalink}
+              aspect="square"
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {tiktokPosts.length > 0 && (
+    <section class="container-page pb-16" aria-labelledby="tt-title">
+      <h2 id="tt-title" class="mb-6 text-4xl">
+        En TikTok
+      </h2>
+      <ul
+        class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4"
+        role="list"
+      >
+        {tiktokPosts.map((post) => (
+          <li>
+            <MediaFacade
+              provider="tiktok"
+              mediaId={post.tiktokId}
+              title={post.title}
+              directUrl={post.url}
+              aspect="portrait"
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

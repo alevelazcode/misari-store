@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import BlogFeed from '@/widgets/blog-feed/BlogFeed.astro';
+import { loadBlogIndex } from '@/widgets/blog-feed/blog-pages.ts';
+
+const { pages, categories, tags, labels, posts } = await loadBlogIndex();
+const first = pages[0]!;
+---
+
+<BaseLayout
+  title="Blog"
+  description="Blog de Misari Gami: pensamientos, poemas, relatos, reseñas y bitácora personal escritos desde 2010."
+>
+  <PageHeader
+    eyebrow="Blog"
+    title="Letras"
+    lede={`Pensamientos, poemas, relatos y reseñas. ${posts.length} textos escritos a lo largo de los años.`}
+    crumbs={[{ label: 'Blog', href: '/blog/' }]}
+  />
+  <section class="container-page pb-20" aria-label="Publicaciones">
+    <BlogFeed
+      posts={first.items}
+      categoryLabels={labels.categories}
+      categories={categories}
+      tags={tags}
+      pagination={{ page: 1, totalPages: first.totalPages, base: '/blog/' }}
+    />
+  </section>
+</BaseLayout>

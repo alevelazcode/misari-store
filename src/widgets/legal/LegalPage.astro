@@ -1,0 +1,39 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/app/layouts/BaseLayout.astro';
+import PageHeader from '@/widgets/page-header/PageHeader.astro';
+import { formatCalendarDate } from '@/shared/lib/format/format.ts';
+
+interface Props {
+  id: string;
+  crumbs: { label: string; href: string }[];
+}
+const { id, crumbs } = Astro.props;
+const doc = await getEntry('legal', id);
+if (!doc) throw new Error(`Missing legal document: ${id}`);
+const { Content } = await render(doc);
+---
+
+<BaseLayout title={doc.data.title} description={doc.data.description}>
+  <PageHeader title={doc.data.title} crumbs={crumbs}>
+    <p class="mt-4 text-sm text-muted">
+      Última actualización:{' '}
+      <time datetime={doc.data.updatedAt.toISOString()}>
+        {formatCalendarDate(doc.data.updatedAt)}
+      </time>
+    </p>
+  </PageHeader>
+  <div class="container-narrow grid gap-6 pb-20">
+    {!doc.data.reviewed && (
+      <p class="notice" role="note">
+        Borrador pendiente de revisión: este texto todavía no fue revisado legalmente y puede
+        cambiar.
+      </p>
+    )}
+    <div class="card px-6 py-10 sm:px-12">
+      <div class="prose-soft">
+        <Content />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

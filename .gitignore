@@ -1,0 +1,27 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# env (never commit real values; .env.example is the template)
+.env
+.env.*
+!.env.example
+
+# test artefacts
+test-results/
+playwright-report/
+blob-report/
+coverage/
+screenshots/
+
+# migration download cache (unverified third-party media lives here, never in src/)
+migration/.cache/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json

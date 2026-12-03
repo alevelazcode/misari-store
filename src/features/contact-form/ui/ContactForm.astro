@@ -1,0 +1,513 @@
+---
+/**
+ * Progressive contact form.
+ * - No JS: native POST to the configured provider (HTML validation applies).
+ * - JS: inline validation, pending/success/error states, fallback on failure.
+ * - No provider configured: setup notice (development) or verified
+ *   email/social fallback (production). Never pretends a message was sent.
+ * Message bodies are never logged or stored by this site.
+ */
+import {
+  DEPLOY_ENV,
+  PUBLIC_CONTACT_EMAIL,
+  PUBLIC_CONTACT_PROVIDER,
+  PUBLIC_FORMSPREE_FORM_ID,
+} from 'astro:env/server';
+import { resolveContactProvider } from '../model/provider.ts';
+import { INQUIRY_TYPES, LIMITS } from '../model/validation.ts';
+import { getVerifiedSocialLinks } from '@/entities/social/model/queries.ts';
+
+const provider = resolveContactProvider({
+  provider: PUBLIC_CONTACT_PROVIDER,
+  formspreeFormId: PUBLIC_FORMSPREE_FORM_ID,
+});
+const email =
+  PUBLIC_CONTACT_EMAIL && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(PUBLIC_CONTACT_EMAIL)
+    ? PUBLIC_CONTACT_EMAIL
+    : undefined;
+const instagram = (await getVerifiedSocialLinks()).find((l) => l.data.platform === 'instagram');
+const isDev = DEPLOY_ENV === 'development';
+---
+
+<div class="contact" data-contact-root>
+  {!provider.configured && (
+    <div class="notice setup" data-contact-unconfigured>
+      {isDev ? (
+        <p>
+          <strong>Configuración pendiente:</strong> no hay un proveedor de formularios configurado (
+          <code>PUBLIC_CONTACT_PROVIDER</code>). Ver <code>docs/free-tier-services.md</code>. En
+          producción se mostrará solo el contacto alternativo.
+        </p>
+      ) : (
+        <p>
+          <strong>El formulario no está disponible por ahora.</strong> Puedes escribirme por los
+          canales de abajo.
+        </p>
+      )}
+    </div>
+  )}
+
+  <div class="fallback" data-contact-fallback hidden={provider.configured}>
+    <p class="fallback-title">Otras formas de contacto</p>
+    <ul>
+      {email && (
+        <li>
+          <a href={`mailto:${email}`}>Correo: {email}</a>
+        </li>
+      )}
+      {instagram && (
+        <li>
+          <a href={instagram.data.url} target="_blank" rel="noopener noreferrer">
+            Mensaje directo en Instagram {instagram.data.handle}
+            <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        </li>
+      )}
+    </ul>
+  </div>
+
+  {(provider.configured || isDev) && (
+    <form
+      class="form"
+      data-contact-form
+      data-provider={provider.id}
+      data-encoding={provider.encoding}
+      {...provider.formAttributes}
+      accept-charset="UTF-8"
+    >
+      <fieldset disabled={!provider.configured}>
+        <legend class="sr-only">Formulario de contacto</legend>
+        <div class="summary" data-error-summary tabindex="-1" hidden>
+          <p class="summary-title">Revisa estos campos:</p>
+          <ul data-error-list />
+        </div>
+
+        {Object.entries(provider.hiddenFields).map(([name, value]) => (
+          <input type="hidden" name={name} value={value} />
+        ))}
+
+        <div class="hp" aria-hidden="true">
+          <label for="contact-hp">No completar este campo</label>
+          <input
+            id="contact-hp"
+            type="text"
+            name={provider.honeypotName}
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="contact-name">Nombre</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              maxlength={LIMITS.name}
+              aria-describedby="contact-name-error"
+            />
+            <p class="error" id="contact-name-error" data-error-for="name" hidden />
+          </div>
+          <div class="field">
+            <label for="contact-email">Correo electrónico</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="contact-email-hint contact-email-error"
+            />
+            <p class="hint" id="contact-email-hint">
+              Solo lo uso para responderte.
+            </p>
+            <p class="error" id="contact-email-error" data-error-for="email" hidden />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contact-inquiry">Motivo</label>
+          <select
+            id="contact-inquiry"
+            name="inquiry"
+            required
+            aria-describedby="contact-inquiry-error"
+          >
+            {INQUIRY_TYPES.map((t) => (
+              <option value={t.value}>{t.label}</option>
+            ))}
+          </select>
+          <p class="error" id="contact-inquiry-error" data-error-for="inquiry" hidden />
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Mensaje</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="7"
+            required
+            minlength={LIMITS.messageMin}
+            maxlength={LIMITS.message}
+            aria-describedby="contact-message-hint contact-message-error"
+          />
+          <p class="hint" id="contact-message-hint">
+            Entre {LIMITS.messageMin} y {LIMITS.message} caracteres.
+          </p>
+          <p class="error" id="contact-message-error" data-error-for="message" hidden />
+        </div>
+
+        <div class="field check">
+          <input
+            id="contact-consent"
+            name="consent"
+            type="checkbox"
+            value="sí"
+            required
+            aria-describedby="contact-consent-error"
+          />
+          <label for="contact-consent">
+            Acepto que mis datos se usen para responder este mensaje, según la{' '}
+            <a href="/privacidad/">política de privacidad</a>
+            {provider.processor && <> (el envío lo procesa {provider.processor})</>}.
+          </label>
+          <p class="error" id="contact-consent-error" data-error-for="consent" hidden />
+        </div>
+
+        <div class="submit-row">
+          <button class="btn btn-primary" type="submit" data-submit>
+            <span data-submit-label>Enviar mensaje</span>
+          </button>
+          <p class="status" role="status" aria-live="polite" data-status />
+        </div>
+      </fieldset>
+    </form>
+  )}
+
+  <div class="success" data-contact-success tabindex="-1" hidden>
+    <p class="success-title">¡Mensaje enviado!</p>
+    <p>Gracias por escribirme. Te responderé lo antes posible.</p>
+  </div>
+</div>
+
+<script>
+  import { interpretResponse, type ContactProviderId } from '../model/provider.ts';
+  import { validateContact, type ContactErrors, type FieldName } from '../model/validation.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-contact-root]');
+  const form = root?.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (root && form && !form.querySelector('fieldset')?.disabled) {
+    form.noValidate = true;
+    const provider = (form.dataset.provider ?? 'none') as ContactProviderId;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const summaryList = summary.querySelector<HTMLElement>('[data-error-list]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const fallback = root.querySelector<HTMLElement>('[data-contact-fallback]')!;
+    const success = root.querySelector<HTMLElement>('[data-contact-success]')!;
+    const field = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+    // Prefill from /contacto/?motivo=tienda&producto=… (shop inquiry links).
+    const params = new URLSearchParams(location.search);
+    const motivo = params.get('motivo');
+    if (
+      motivo &&
+      [...(field('inquiry') as HTMLSelectElement).options].some((o) => o.value === motivo)
+    )
+      field('inquiry').value = motivo;
+    const producto = params.get('producto');
+    if (producto && !field('message').value)
+      field('message').value = `Hola, quería consultar por: ${producto.slice(0, 120)}\n\n`;
+
+    const showErrors = (errors: ContactErrors) => {
+      summaryList.replaceChildren();
+      for (const el of form.querySelectorAll<HTMLElement>('[data-error-for]')) {
+        const name = el.dataset.errorFor as FieldName;
+        const message = errors[name];
+        const input = field(name);
+        el.hidden = !message;
+        el.textContent = message ?? '';
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        if (message) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${input.id}`;
+          a.textContent = message;
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            input.focus();
+          });
+          li.append(a);
+          summaryList.append(li);
+        }
+      }
+      summary.hidden = summaryList.childElementCount === 0;
+    };
+
+    const read = () => ({
+      name: field('name').value,
+      email: field('email').value,
+      inquiry: field('inquiry').value,
+      message: field('message').value,
+      consent: (field('consent') as HTMLInputElement).checked,
+    });
+
+    // Clear a field's error as soon as it becomes valid (no nagging while typing).
+    for (const name of ['name', 'email', 'inquiry', 'message', 'consent'] as const) {
+      field(name).addEventListener('change', () => {
+        if (field(name).getAttribute('aria-invalid') !== 'true') return;
+        if (!validateContact(read())[name]) {
+          field(name).removeAttribute('aria-invalid');
+          const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+          if (el) {
+            el.hidden = true;
+            el.textContent = '';
+          }
+        }
+      });
+    }
+
+    const setPending = (pending: boolean) => {
+      submit.disabled = pending;
+      submit.setAttribute('aria-busy', String(pending));
+      label.textContent = pending ? 'Enviando…' : 'Enviar mensaje';
+    };
+
+    const fail = (message: string) => {
+      status.textContent = message;
+      status.classList.add('is-error');
+      fallback.hidden = false;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      status.classList.remove('is-error');
+      const errors = validateContact(read());
+      showErrors(errors);
+      if (Object.keys(errors).length) {
+        summary.focus();
+        return;
+      }
+      const honeypot = form.querySelector<HTMLInputElement>('.hp input');
+      if (honeypot?.value) {
+        form.hidden = true;
+        success.hidden = false;
+        return;
+      }
+      setPending(true);
+      status.textContent = 'Enviando tu mensaje…';
+      const data = new FormData(form);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const isUrlEncoded = form.dataset.encoding === 'urlencoded';
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: isUrlEncoded
+            ? new URLSearchParams(data as unknown as Record<string, string>).toString()
+            : data,
+          headers: isUrlEncoded
+            ? { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }
+            : { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        const body = await response.json().catch(() => null);
+        const outcome = interpretResponse(provider, response.status, body);
+        if (outcome.status === 'success') {
+          form.reset();
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+        } else if (outcome.status === 'invalid') {
+          fail(outcome.message);
+        } else if (outcome.status === 'quota') {
+          fail(
+            'El formulario alcanzó su límite de mensajes por ahora. Tu mensaje no se envió: escríbeme por los canales alternativos.',
+          );
+        } else {
+          fail(
+            `${outcome.message} Tu mensaje no se envió; prueba de nuevo o usa los canales alternativos.`,
+          );
+        }
+      } catch {
+        fail(
+          'No se pudo conectar con el servicio de formularios. Tu mensaje no se envió; revisa tu conexión o usa los canales alternativos.',
+        );
+      } finally {
+        clearTimeout(timer);
+        setPending(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .setup code {
+    font-size: 0.85em;
+    background: var(--color-mist);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  .form fieldset {
+    display: grid;
+    gap: 1.25rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .form fieldset:disabled {
+    opacity: 0.75;
+  }
+  .row.two {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .row.two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  label {
+    font-weight: 700;
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    transition:
+      border-color 160ms,
+      box-shadow 160ms;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 0.875rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--color-orchid);
+    outline-offset: 1px;
+    border-color: var(--color-orchid);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--color-danger) !important;
+    border-width: 2px !important;
+  }
+  .hint {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .error {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-danger);
+  }
+  .error::before {
+    content: '⚠ ';
+  }
+  .check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 0.75rem;
+  }
+  .check input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.15rem;
+    accent-color: var(--color-orchid);
+  }
+  .check label {
+    font-weight: 400;
+  }
+  .check .error {
+    grid-column: 1 / -1;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .summary {
+    border: 2px solid var(--color-danger);
+    border-radius: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-surface);
+  }
+  .summary-title {
+    font-weight: 800;
+    color: var(--color-danger);
+  }
+  .summary ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.4rem;
+  }
+  .submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .status {
+    font-size: 0.875rem;
+  }
+  .status.is-error {
+    color: var(--color-danger);
+    font-weight: 700;
+  }
+  .fallback {
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .fallback-title {
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .fallback a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+  }
+  .success {
+    padding: 1.5rem;
+    border: 2px solid var(--color-stock-ink);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .success-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--color-stock-ink);
+  }
+</style>

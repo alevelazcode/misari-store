@@ -1,0 +1,28 @@
+---
+import { formatPrice } from '@/shared/lib/format/format.ts';
+interface Props {
+  price?: { amount: number; currency: string; from: boolean } | undefined;
+  size?: 'md' | 'lg';
+  muted?: boolean;
+}
+const { price, size = 'md', muted = false } = Astro.props;
+---
+
+{price ? (
+  <p class:list={['flex items-baseline gap-1.5 tabular-nums', muted ? 'text-muted' : 'text-ink']}>
+    {price.from && <span class="text-sm font-bold text-muted">Desde</span>}
+    <span
+      class:list={[
+        'font-extrabold tracking-tight',
+        size === 'lg' ? 'text-4xl sm:text-5xl' : 'text-lg @[13rem]:text-xl',
+      ]}
+    >
+      {formatPrice(price.amount, price.currency)}
+    </span>
+    {price.currency !== 'ARS' && <span class="text-xs font-bold text-muted">{price.currency}</span>}
+  </p>
+) : (
+  <p class:list={['font-extrabold text-orchid', size === 'lg' ? 'text-3xl' : 'text-base']}>
+    Precio a consultar
+  </p>
+)}

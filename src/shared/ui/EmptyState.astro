@@ -1,0 +1,18 @@
+---
+import MisariKitty from './MisariKitty.astro';
+interface Props {
+  title: string;
+  message: string;
+  mood?: 'happy' | 'wink' | 'sleepy';
+}
+const { title, message, mood = 'sleepy' } = Astro.props;
+---
+
+<div class="relative overflow-hidden rounded-4xl border border-dashed border-line-strong/50 bg-linear-to-b from-surface to-mist/60 px-6 py-14 text-center">
+  <MisariKitty size={96} mood={mood} class="mx-auto motion-safe:animate-float" />
+  <p class="mt-5 font-display text-3xl">{title}</p>
+  <p class="mx-auto mt-3 max-w-md text-muted">{message}</p>
+  <div class="mt-7 flex flex-wrap justify-center gap-3 empty:hidden">
+    <slot />
+  </div>
+</div>

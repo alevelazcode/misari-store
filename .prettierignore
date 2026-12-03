@@ -1,0 +1,11 @@
+dist
+.astro
+node_modules
+pnpm-lock.yaml
+migration/.cache
+migration/*.json
+src/content/blog
+test-results
+playwright-report
+screenshots
+src/content/pages
